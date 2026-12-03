@@ -1,0 +1,39 @@
+[
+  {
+    "id": "f9b32c53-6d8b-4d44-9809-c516a044f586",
+    "projectId": "proj-north-bridge",
+    "kind": "video",
+    "label": "Render 16:9 MP4 (720p)",
+    "status": "completed",
+    "progress": 100,
+    "dedupeKey": "video:proj-north-bridge",
+    "attempts": 1,
+    "createdAt": "2026-12-03T03:21:29.205Z",
+    "updatedAt": "2026-12-03T03:21:47.789Z"
+  },
+  {
+    "id": "7bd580cb-62e8-4717-8d83-7dd3eca9fd22",
+    "projectId": "proj-north-bridge",
+    "sceneId": "scene-1",
+    "kind": "audio",
+    "label": "Synthesize narration for Scene 1",
+    "status": "completed",
+    "progress": 100,
+    "dedupeKey": "audio:proj-north-bridge:scene-1",
+    "attempts": 1,
+    "createdAt": "2026-12-03T03:21:19.390Z",
+    "updatedAt": "2026-12-03T03:21:22.500Z"
+  },
+  {
+    "id": "94e2b81e-7fdb-43da-9336-a94085c4b0be",
+    "projectId": "proj-north-bridge",
+    "kind": "video",
+    "label": "Render 16:9 MP4 (720p)",
+    "status": "completed",
+    "progress": 100,
+    "dedupeKey": "video:proj-north-bridge",
+    "attempts": 1,
+    "createdAt": "2026-12-03T03:20:50.116Z",
+    "updatedAt": "2026-12-03T03:21:07.102Z"
+  }
+]

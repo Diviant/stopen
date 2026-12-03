@@ -1,0 +1,6 @@
+{
+  "name": "OpenManga Studio",
+  "description": "AI-powered production studio for illustrated stories, Russian narrated audio stories, and YouTube-ready FFmpeg videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

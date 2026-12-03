@@ -1,0 +1,331 @@
+{
+  "id": "proj-north-bridge",
+  "title": "Пепел над Северным мостом",
+  "premise": "Через три зимы после ледяного блэкаута радистка Кира пересекает рухнувший Северный мост, чтобы проверить слабый сигнал маяка в заброшенной долине.",
+  "genre": "Post-apocalyptic",
+  "storytellingStyle": "Atmospheric & Immersive",
+  "stylePresetKey": "graphic-novel-noir",
+  "customStyleNotes": "Cold winter ash palette, slate blues and muted charcoal with warm amber lantern highlights.",
+  "targetDurationMinutes": 3,
+  "narrationLanguage": "ru",
+  "defaultVoiceId": "Charon",
+  "defaultVoiceSpeed": 1,
+  "chapters": [
+    {
+      "id": "chap-1",
+      "order": 1,
+      "title": "Глава 1. Рухнувший пролёт",
+      "summary": "Кира выходит к замёрзшей реке у Северного моста и спускается в старый диспетчерский бункер за картой переправы.",
+      "prose": "Морозный туман стелился над руслом так низко, что стальные опоры Северного моста казались обломками затонувшего корабля. Кира подняла латунный фонарь: жёлтое пламя едва выхватывало трещины на льду.\n\nВ диспетчерском бункере под береговой насыпью ещё держался запах сырого бетона и старой солярки. Она разложила на ржавом столе выцветшую карту и сверила курс по тяжёлому латунному компасу — перевал за сосновым хребтом оставался единственным проходом."
+    },
+    {
+      "id": "chap-2",
+      "order": 2,
+      "title": "Глава 2. Частота рассвета",
+      "summary": "Ночью на наблюдательной вышке оживает старый коротковолновый приёмник, указывая путь к уцелевшему поселению на рассвете.",
+      "prose": "К полуночи ветер затих, и в промёрзшей радиорубке на вышке вспыхнула зелёная шкала старого приёмника. Сквозь треск помех пробился ровный, едва слышный тональный импульс — кто-то действительно держал генератор в долине.\n\nКогда пепельные тучи на востоке наконец прорезал холодный золотой рассвет, Кира стояла на каменистом гребне. Внизу, среди заснеженных скал, над деревянной стеной поднимались тонкие струйки дыма из жилых печей."
+    }
+  ],
+  "characters": [
+    {
+      "id": "char-kira",
+      "name": "Кира Соколова",
+      "role": "protagonist",
+      "description": "Бывший инженер-связист северного узла, выносливая и сосредоточенная разведчица.",
+      "physicalAppearance": "28-year-old woman, athletic lean build, sharp amber eyes, short tousled dark brown hair",
+      "ageDescription": "28 years old",
+      "clothing": "Weathered olive-charcoal winter parka with fur-trimmed hood collar, dark thermal trousers, worn leather backpack straps",
+      "distinctiveFeatures": [
+        "thin pale vertical scar above her left eyebrow",
+        "soot smudge on cheekbone"
+      ],
+      "immutableTraits": [
+        "short tousled dark brown hair",
+        "amber eyes",
+        "thin scar above left eyebrow",
+        "olive-charcoal fur-collared parka"
+      ],
+      "referenceImages": [
+        "/src/assets/images/char_kira_ref_1796267596352.jpg"
+      ],
+      "voiceId": "Kore",
+      "voiceSpeed": 1
+    },
+    {
+      "id": "char-volkov",
+      "name": "Смотритель Волков",
+      "role": "supporting",
+      "description": "Оператор далёкой долинной станции, чей голос звучит лишь в радиоэфире до самого финала.",
+      "physicalAppearance": "60-year-old gaunt man, grey beard, wire-rimmed glasses, heavy wool greatcoat",
+      "ageDescription": "60 years old",
+      "clothing": "Thick grey wool greatcoat and knitted fingerless gloves",
+      "distinctiveFeatures": [
+        "wire-rimmed spectacles",
+        "weathered hands"
+      ],
+      "immutableTraits": [
+        "grey cropped beard",
+        "wire-rimmed glasses"
+      ],
+      "referenceImages": [],
+      "voiceId": "Charon",
+      "voiceSpeed": 0.95
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "order": 1,
+      "chapterId": "chap-1",
+      "title": "Край обрушенного моста",
+      "location": "Collapsed steel suspension bridge over frozen river",
+      "locationDetails": "Twisted steel cables, snow-covered concrete deck sloping into cracked river ice, dense mist.",
+      "presentCharacterIds": [
+        "char-kira"
+      ],
+      "mainAction": "Kira stands on the snowy rocky riverbank holding a glowing brass storm lantern, looking across the collapsed bridge.",
+      "requiredObjects": [
+        "glowing brass storm lantern",
+        "collapsed steel bridge towers",
+        "frozen river with ice cracks"
+      ],
+      "forbiddenElements": [
+        "cars",
+        "modern streetlights",
+        "other people",
+        "sunny blue sky"
+      ],
+      "cameraAngle": "eye-level",
+      "shotType": "wide",
+      "composition": "Kira framed in the lower-right foreground facing the ruined bridge towers spanning left to right.",
+      "lighting": "Cold twilight slate-blue ambient light contrasted with warm amber glow from the brass lantern.",
+      "mood": "Bleak, quiet tension, solitary determination",
+      "storyText": "Морозный туман стелился над руслом так низко, что стальные опоры Северного моста казались обломками затонувшего корабля.",
+      "narrationText": "Морозный туман стелился над руслом так низко, что стальные опоры Северного моста казались обломками затонувшего корабля. Кира подняла фонарь, вглядываясь в трещины на льду.",
+      "pauseAfterMs": 350,
+      "kenBurnsMotion": "push-in",
+      "zoomPercent": 8,
+      "transition": "fade-black",
+      "sfxVolume": 0.35,
+      "variations": [
+        {
+          "id": "var-s1-starter",
+          "url": "/src/assets/images/scene_01_bridge_1796267596303.jpg",
+          "prompt": "Starter graphic novel keyframe: Collapsed Northern Bridge at twilight.",
+          "negativePrompt": "text, speech bubbles, watermark",
+          "provider": "studio-starter",
+          "model": "openmanga-starter-pack",
+          "createdAt": "2026-12-03T03:20:45.709Z",
+          "status": "approved"
+        }
+      ],
+      "approvedVariationId": "var-s1-starter",
+      "imageStatus": "approved",
+      "audioStatus": "generated",
+      "audioUrl": "/data/assets/audio_proj-north-bridge_scene-1_1796268082498.wav",
+      "audioDurationMs": 14573,
+      "audioVoice": "Charon",
+      "audioSpeed": 1,
+      "audioProvider": "gemini"
+    },
+    {
+      "id": "scene-2",
+      "order": 2,
+      "chapterId": "chap-1",
+      "title": "Карта в диспетчерском бункере",
+      "location": "Concrete underground shelter bunker",
+      "locationDetails": "Cracked damp concrete walls, rusted electrical cabinet, metal worktable.",
+      "presentCharacterIds": [
+        "char-kira"
+      ],
+      "mainAction": "Kira leans over the rusted metal table, holding a brass compass while marking a route on a torn paper map.",
+      "requiredObjects": [
+        "torn paper map",
+        "open brass compass",
+        "two warm amber caged wall lamps"
+      ],
+      "forbiddenElements": [
+        "digital screens",
+        "smartphones",
+        "other survivors",
+        "readable printed words"
+      ],
+      "cameraAngle": "eye-level",
+      "shotType": "medium",
+      "composition": "Kira centered at three-quarter angle leaning toward the map table, warm wall lamp to the left.",
+      "lighting": "Warm amber emergency bulbs cutting through heavy concrete shadows.",
+      "mood": "Focused, claustrophobic, methodical",
+      "storyText": "В диспетчерском бункере под насыпью она разложила на ржавом столе выцветшую карту и сверила курс по латунному компасу.",
+      "narrationText": "В диспетчерском бункере под береговой насыпью она разложила на ржавом столе выцветшую карту и сверила курс по старому латунному компасу. Перевал оставался единственным выходом.",
+      "pauseAfterMs": 300,
+      "kenBurnsMotion": "pan-right",
+      "zoomPercent": 7,
+      "transition": "crossfade",
+      "sfxVolume": 0.35,
+      "variations": [
+        {
+          "id": "var-s2-starter",
+          "url": "/src/assets/images/scene_02_bunker_1796267596400.jpg",
+          "prompt": "Starter graphic novel keyframe: Kira studying map inside concrete bunker.",
+          "negativePrompt": "text, speech bubbles, watermark",
+          "provider": "studio-starter",
+          "model": "openmanga-starter-pack",
+          "createdAt": "2026-12-03T03:20:45.709Z",
+          "status": "approved"
+        }
+      ],
+      "approvedVariationId": "var-s2-starter",
+      "imageStatus": "approved",
+      "audioStatus": "draft"
+    },
+    {
+      "id": "scene-3",
+      "order": 3,
+      "chapterId": "chap-2",
+      "title": "Пульс на коротких волнах",
+      "location": "Abandoned snowy radio watchtower interior",
+      "locationDetails": "Peeling wooden walls, frosted cracked window overlooking snowy dark pines, wooden desk.",
+      "presentCharacterIds": [],
+      "mainAction": "No characters visible; the vintage steel shortwave radio glows softly in the dark watchtower as snow falls outside.",
+      "requiredObjects": [
+        "vintage steel shortwave radio with emerald dial and glowing vacuum tubes",
+        "tin mug",
+        "coiled headphones",
+        "frosted cracked window"
+      ],
+      "forbiddenElements": [
+        "Kira",
+        "Volkov",
+        "any human figures",
+        "modern laptop",
+        "readable numbers"
+      ],
+      "cameraAngle": "eye-level",
+      "shotType": "close",
+      "composition": "Radio receiver angled slightly right on wooden desk beneath frosted window frames.",
+      "lighting": "Cool moonlight through frost balanced by emerald dial glow and warm amber vacuum tubes.",
+      "mood": "Eerie anticipation, fragile hope",
+      "storyText": "К полуночи в промёрзшей радиорубке вспыхнула зелёная шкала приёмника, и сквозь треск помех пробился ровный тональный импульс.",
+      "narrationText": "К полуночи ветер затих, и в промёрзшей радиорубке вспыхнула зелёная шкала старого приёмника. Сквозь треск помех пробился ровный, едва слышный тональный импульс маяка.",
+      "pauseAfterMs": 400,
+      "kenBurnsMotion": "pull-out",
+      "zoomPercent": 8,
+      "transition": "fade-black",
+      "sfxVolume": 0.35,
+      "variations": [
+        {
+          "id": "var-s3-starter",
+          "url": "/src/assets/images/scene_03_signal_1796267597333.jpg",
+          "prompt": "Starter graphic novel keyframe: Empty snowy radio tower with glowing shortwave receiver.",
+          "negativePrompt": "people, human, character, text, watermark",
+          "provider": "studio-starter",
+          "model": "openmanga-starter-pack",
+          "createdAt": "2026-12-03T03:20:45.709Z",
+          "status": "approved"
+        }
+      ],
+      "approvedVariationId": "var-s3-starter",
+      "imageStatus": "approved",
+      "audioStatus": "draft"
+    },
+    {
+      "id": "scene-4",
+      "order": 4,
+      "chapterId": "chap-2",
+      "title": "Дым живой долины",
+      "location": "Rocky snow ridge overlooking a fortified valley settlement",
+      "locationDetails": "Jagged snow-dusted cliffs, distant timber palisade settlement with warm fires and rising chimney smoke.",
+      "presentCharacterIds": [
+        "char-kira"
+      ],
+      "mainAction": "Kira stands on the right rocky ridge in silhouette, looking down at the surviving settlement as golden dawn breaks through ash clouds.",
+      "requiredObjects": [
+        "fortified wooden settlement in snowy valley",
+        "rising smoke plumes",
+        "sunbeams breaking through heavy ash clouds"
+      ],
+      "forbiddenElements": [
+        "modern skyscrapers",
+        "helicopters",
+        "other foreground people"
+      ],
+      "cameraAngle": "eye-level",
+      "shotType": "extreme-wide",
+      "composition": "Kira standing on the right cliff edge balancing the illuminated settlement in the lower-left valley.",
+      "lighting": "Cold pale golden dawn shafts piercing dark grey ash clouds.",
+      "mood": "Hopeful, vast, hard-won relief",
+      "storyText": "Когда пепельные тучи на востоке прорезал холодный рассвет, внизу, среди заснеженных скал, над жилыми печами поднимались тонкие струйки дыма.",
+      "narrationText": "Когда пепельные тучи на востоке прорезал холодный золотой рассвет, Кира увидела внизу, среди заснеженных скал, деревянные стены и живой дым из печей. Сигнал привёл её домой.",
+      "pauseAfterMs": 600,
+      "kenBurnsMotion": "pan-left",
+      "zoomPercent": 7,
+      "transition": "fade-black",
+      "sfxVolume": 0.35,
+      "variations": [
+        {
+          "id": "var-s4-starter",
+          "url": "/src/assets/images/scene_04_dawn_1796267598234.jpg",
+          "prompt": "Starter graphic novel keyframe: Kira overlooking surviving snowy valley settlement at dawn.",
+          "negativePrompt": "text, watermark, modern buildings",
+          "provider": "studio-starter",
+          "model": "openmanga-starter-pack",
+          "createdAt": "2026-12-03T03:20:45.709Z",
+          "status": "approved"
+        }
+      ],
+      "approvedVariationId": "var-s4-starter",
+      "imageStatus": "approved",
+      "audioStatus": "draft"
+    }
+  ],
+  "videoSettings": {
+    "aspect": "16:9",
+    "resolution": 720,
+    "fps": 24,
+    "minHoldMs": 3200,
+    "defaultZoomPercent": 8,
+    "burnSubtitles": true,
+    "subtitlePosition": "bottom",
+    "normalizeAudio": true,
+    "includeIntro": true,
+    "introTitle": "Пепел над Северным мостом",
+    "introSubtitle": "Иллюстрированная история · Глава 1–2",
+    "introDurationSec": 2.5,
+    "includeOutro": true,
+    "outroTitle": "Конец первой части",
+    "outroSubtitle": "OpenManga Studio",
+    "outroDurationSec": 2.5,
+    "musicVolume": 0.18,
+    "musicDucking": true
+  },
+  "exports": [
+    {
+      "id": "exp_1796268095545_295489",
+      "aspect": "16:9",
+      "resolution": 720,
+      "mp4Url": "/data/exports/exp_1796268095545_295489.mp4",
+      "srtUrl": "/data/exports/exp_1796268095545_295489.srt",
+      "metadataUrl": "/data/exports/exp_1796268095545_295489_youtube.txt",
+      "durationMs": 29542,
+      "fileSizeBytes": 7905508,
+      "cacheHits": 5,
+      "totalScenes": 4,
+      "createdAt": "2026-12-03T03:21:47.786Z"
+    },
+    {
+      "id": "exp_1796268058588_295489",
+      "aspect": "16:9",
+      "resolution": 720,
+      "mp4Url": "/data/exports/exp_1796268058588_295489.mp4",
+      "srtUrl": "/data/exports/exp_1796268058588_295489.srt",
+      "metadataUrl": "/data/exports/exp_1796268058588_295489_youtube.txt",
+      "durationMs": 17834,
+      "fileSizeBytes": 5054083,
+      "cacheHits": 0,
+      "totalScenes": 4,
+      "createdAt": "2026-12-03T03:21:07.098Z"
+    }
+  ],
+  "createdAt": "2026-12-03T03:20:45.709Z",
+  "updatedAt": "2026-12-03T03:21:47.788Z"
+}
