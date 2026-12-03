@@ -94,7 +94,7 @@ export function ImageGenerationView({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <aside className="lg:col-span-3 space-y-2">
         <div className="text-xs font-semibold text-slate-300 px-1 pb-1">
-          {im.scenesList} ({ordered.length})
+          {im.scenesList} (<span className="tabular-nums">{ordered.length}</span>)
         </div>
         {ordered.map((sc) => {
           const thumb =
@@ -109,10 +109,10 @@ export function ImageGenerationView({
                 setConfirmReplace(false);
               }}
               className={`w-full text-left p-2.5 rounded-xl border transition-colors flex items-center gap-3 ${
-                active ? "bg-[#171D28] border-amber-500/70" : "bg-[#12161F] border-slate-800/80 hover:border-slate-700"
+                active ? "bg-[#0B2A3D]/55 border-[#4DB6D6]/75" : "bg-[#080F16] border-[#0B2A3D] hover:border-[#104E6F]"
               }`}
             >
-              <div className="w-16 h-10 rounded bg-slate-900 border border-slate-800 overflow-hidden shrink-0 flex items-center justify-center">
+              <div className="w-16 h-10 rounded bg-[#05090E] border border-[#0B2A3D] overflow-hidden shrink-0 flex items-center justify-center">
                 {thumb ? (
                   <img src={thumb} alt={sc.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                 ) : (
@@ -120,7 +120,7 @@ export function ImageGenerationView({
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-slate-100 truncate">
+                <div className="text-xs font-semibold text-[#E6F8FF] truncate">
                   {sc.order}. {sc.title}
                 </div>
                 <div className="mt-0.5 flex items-center justify-between gap-2">
@@ -136,26 +136,28 @@ export function ImageGenerationView({
       </aside>
 
       <section className="lg:col-span-9 space-y-6">
-        <div className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/70">
+        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#0B2A3D]/80">
             <div>
               <div className="flex items-center gap-2 text-xs text-slate-400">
-                <span className="font-mono">{lang === "ru" ? `Сцена ${scene.order}` : `Scene ${scene.order}`}</span>
+                <span className="font-mono text-[#4DB6D6]">
+                  {lang === "ru" ? `Сцена ${scene.order}` : `Scene ${scene.order}`}
+                </span>
                 <span aria-hidden="true">·</span>
                 <StatusText lang={lang} status={scene.imageStatus} />
                 <span aria-hidden="true">·</span>
-                <span>
+                <span className="tabular-nums">
                   {compiled.includedCharacterIds.length} {im.lockedChars}
                 </span>
               </div>
-              <h2 className="text-lg font-semibold text-slate-100 mt-0.5">{scene.title}</h2>
+              <h2 className="text-lg font-semibold text-[#E6F8FF] mt-0.5">{scene.title}</h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <select
                 value={provider}
                 onChange={(e) => setProvider(e.target.value as ImageProviderKind)}
-                className="rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value="comfyui">
                   {lang === "ru" ? "ComfyUI (Локальный / сервер)" : "ComfyUI (Local/Self-Hosted)"}
@@ -170,15 +172,15 @@ export function ImageGenerationView({
               <select
                 value={count}
                 onChange={(e) => setCount(Number(e.target.value))}
-                className="rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-2 text-xs text-slate-100"
+                className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value={1}>1 {im.variationLabel}</option>
                 <option value={2}>2 {im.variationsCount}</option>
                 <option value={3}>3 {im.variationsCount}</option>
               </select>
 
-              <label className="cursor-pointer px-3 py-2 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Upload className="w-3.5 h-3.5" />
+              <label className="cursor-pointer px-3 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors">
+                <Upload className="w-3.5 h-3.5 text-[#4DB6D6]" />
                 <span>{uploading ? t.common.uploading : im.uploadArt}</span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleUploadCustomArt} />
               </label>
@@ -187,7 +189,7 @@ export function ImageGenerationView({
                 type="button"
                 disabled={Boolean(busyAction) || (isApproved && !confirmReplace)}
                 onClick={() => onGenerateImage(scene.id, { count, forceOverwrite: confirmReplace, provider })}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${busyAction === `img:${scene.id}` ? "animate-spin" : ""}`} />
                 <span>{busyAction === `img:${scene.id}` ? im.generatingBtn : im.generateBtn}</span>
@@ -206,17 +208,17 @@ export function ImageGenerationView({
           )}
 
           {isApproved && (
-            <div className="p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-800/60 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-emerald-300">
-                <Lock className="w-4 h-4 shrink-0" />
+            <div className="p-3.5 rounded-lg bg-[#0B2A3D]/50 border border-[#1E7EA0]/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-[#A9E4F7]">
+                <Lock className="w-4 h-4 shrink-0 text-[#4DB6D6]" />
                 <span>{im.approvedLockNote}</span>
               </div>
-              <label className="inline-flex items-center gap-2 text-slate-200 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[#E6F8FF] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={confirmReplace}
                   onChange={(e) => setConfirmReplace(e.target.checked)}
-                  className="accent-amber-500"
+                  className="accent-[#4DB6D6]"
                 />
                 <span>{im.allowReplace}</span>
               </label>
@@ -225,7 +227,7 @@ export function ImageGenerationView({
 
           <div className="space-y-2">
             <div className="text-xs font-semibold text-slate-300">
-              {im.activeRefs} ({compiled.referenceImagePaths.length})
+              {im.activeRefs} (<span className="tabular-nums">{compiled.referenceImagePaths.length}</span>)
             </div>
             {compiled.referenceImagePaths.length === 0 ? (
               <p className="text-xs text-slate-500">{im.noRefsAttached}</p>
@@ -234,7 +236,7 @@ export function ImageGenerationView({
                 {compiled.referenceImagePaths.map((refUrl) => (
                   <div
                     key={refUrl}
-                    className="w-16 h-20 rounded-lg overflow-hidden border border-slate-700 bg-slate-900"
+                    className="w-16 h-20 rounded-lg overflow-hidden border border-[#104E6F] bg-[#05090E]"
                   >
                     <img
                       src={refUrl}
@@ -263,7 +265,7 @@ export function ImageGenerationView({
                         ),
                       })
                     }
-                    className="text-[11px] text-amber-400 hover:underline"
+                    className="text-[11px] text-[#4DB6D6] hover:text-[#A9E4F7] hover:underline"
                   >
                     {im.resetAutoPrompt}
                   </button>
@@ -280,7 +282,7 @@ export function ImageGenerationView({
                     ),
                   })
                 }
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 p-3 text-xs font-mono text-slate-200 leading-relaxed"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] p-3 text-xs font-mono text-slate-200 leading-relaxed focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
 
@@ -297,11 +299,11 @@ export function ImageGenerationView({
                     ),
                   })
                 }
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 p-3 text-xs font-mono text-slate-300 leading-relaxed"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] p-3 text-xs font-mono text-slate-300 leading-relaxed focus:outline-none focus:border-[#4DB6D6]"
               />
 
-              <div className="mt-3 p-3.5 rounded-lg bg-[#0B0D11] border border-slate-800/80 text-xs text-slate-400 space-y-1.5">
-                <div className="font-semibold text-slate-300">{im.safeguardsTitle}</div>
+              <div className="mt-3 p-3.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-slate-400 space-y-1.5">
+                <div className="font-semibold text-[#A9E4F7]">{im.safeguardsTitle}</div>
                 <div>{im.safeguard1}</div>
                 <div>{im.safeguard2}</div>
                 <div>{im.safeguard3}</div>
@@ -310,16 +312,16 @@ export function ImageGenerationView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-4">
+        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <h3 className="text-sm font-semibold text-slate-200">
-              {im.variationsTitle} ({scene.variations.length})
+            <h3 className="text-sm font-semibold text-[#E6F8FF]">
+              {im.variationsTitle} (<span className="tabular-nums">{scene.variations.length}</span>)
             </h3>
             <span className="text-xs text-slate-500">{im.variationsHint}</span>
           </div>
 
           {scene.variations.length === 0 ? (
-            <div className="py-10 text-center text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
+            <div className="py-10 text-center text-xs text-slate-500 border border-dashed border-[#0B2A3D] rounded-xl">
               {im.noVariations}
             </div>
           ) : (
@@ -329,11 +331,11 @@ export function ImageGenerationView({
                 return (
                   <div
                     key={v.id}
-                    className={`rounded-xl border overflow-hidden bg-[#0B0D11] ${
-                      approved ? "border-emerald-500/80" : "border-slate-800"
+                    className={`rounded-xl border overflow-hidden bg-[#05090E] ${
+                      approved ? "border-[#4DB6D6]" : "border-[#0B2A3D]"
                     }`}
                   >
-                    <div className="aspect-video bg-slate-950 overflow-hidden">
+                    <div className="aspect-video bg-[#030608] overflow-hidden">
                       <img
                         src={v.url}
                         alt={`${scene.order}`}
@@ -343,10 +345,10 @@ export function ImageGenerationView({
                     </div>
                     <div className="p-3.5 flex items-center justify-between gap-3">
                       <div className="min-w-0 text-xs">
-                        <div className="font-medium text-slate-200 truncate">
+                        <div className="font-medium text-[#E6F8FF] truncate">
                           {v.provider} · {v.model}
                         </div>
-                        <div className="text-slate-500 font-mono text-[11px]">
+                        <div className="text-slate-500 font-mono text-[11px] tabular-nums">
                           {v.seed ? `seed ${v.seed} · ` : ""}
                           {new Date(v.createdAt).toLocaleTimeString()}
                         </div>
@@ -354,10 +356,10 @@ export function ImageGenerationView({
                       <button
                         type="button"
                         onClick={() => onApproveVariation(scene.id, v.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                           approved
-                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50"
-                            : "bg-slate-800 hover:bg-slate-700 text-slate-100"
+                            ? "bg-[#104E6F]/45 text-[#A9E4F7] border border-[#4DB6D6]/55"
+                            : "bg-[#0B2A3D]/55 hover:bg-[#104E6F]/65 text-[#E6F8FF]"
                         }`}
                       >
                         <Check className="w-3.5 h-3.5" />

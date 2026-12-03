@@ -1,7 +1,7 @@
-import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import crypto from "node:crypto";
-import type { JobRecord, ProjectData, ProviderSettings } from "../src/shared/types.ts";
+import type { AccountProfile, JobRecord, ProjectData, ProviderSettings } from "../src/shared/types.ts";
 
 export const ROOT_DIR = process.cwd();
 export const DATA_DIR = process.env.DATA_DIR ? resolve(ROOT_DIR, process.env.DATA_DIR) : resolve(ROOT_DIR, "data");
@@ -9,6 +9,8 @@ export const PROJECTS_DIR = join(DATA_DIR, "projects");
 export const ASSETS_DIR = join(DATA_DIR, "assets");
 export const EXPORTS_DIR = join(DATA_DIR, "exports");
 export const CACHE_DIR = join(DATA_DIR, "cache");
+export const USER_SETTINGS_DIR = join(DATA_DIR, "user-settings");
+export const PROFILES_DIR = join(DATA_DIR, "profiles");
 export const JOBS_FILE = join(DATA_DIR, "jobs.json");
 export const SETTINGS_FILE = join(DATA_DIR, "settings.json");
 
@@ -315,7 +317,7 @@ function createStarterProject(): ProjectData {
       introDurationSec: 2.5,
       includeOutro: true,
       outroTitle: "Конец первой части",
-      outroSubtitle: "OpenManga Studio",
+      outroSubtitle: "Forge Studio",
       outroDurationSec: 2.5,
       musicVolume: 0.18,
       musicDucking: true,
@@ -331,6 +333,8 @@ export async function ensureDataStore(): Promise<void> {
   await mkdir(ASSETS_DIR, { recursive: true });
   await mkdir(EXPORTS_DIR, { recursive: true });
   await mkdir(CACHE_DIR, { recursive: true });
+  await mkdir(USER_SETTINGS_DIR, { recursive: true });
+  await mkdir(PROFILES_DIR, { recursive: true });
   await mkdir(join(DATA_DIR, "logs"), { recursive: true });
 
   const existing = await readdir(PROJECTS_DIR);
@@ -371,6 +375,24 @@ export async function listProjects(): Promise<ProjectData[]> {
   return items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
+export async function listProjectsForUser(uid: string, isAdmin: boolean): Promise<ProjectData[]> {
+  const all = await listProjects();
+  if (isAdmin) return all;
+  return all.filter((p) => p.ownerId === uid);
+}
+
+export async function ensureUserStarterProject(uid: string, email: string): Promise<void> {
+  const owned = await listProjectsForUser(uid, false);
+  if (owned.length > 0) return;
+
+  const starter = createStarterProject();
+  const safePrefix = uid.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12) || "user";
+  starter.id = `proj-starter-${safePrefix}`;
+  starter.ownerId = uid;
+  starter.ownerEmail = email;
+  await saveProject(starter);
+}
+
 export async function getProject(projectId: string): Promise<ProjectData | null> {
   const path = resolveSafeInside(PROJECTS_DIR, `${projectId}.json`);
   try {
@@ -401,20 +423,151 @@ export async function deleteProject(projectId: string): Promise<boolean> {
   }
 }
 
-export async function getProviderSettings(): Promise<ProviderSettings> {
+export async function getProviderSettings(uid?: string): Promise<ProviderSettings> {
+  let base = { ...DEFAULT_PROVIDER_SETTINGS };
   try {
-    const raw = await readFile(SETTINGS_FILE, "utf8");
-    return { ...DEFAULT_PROVIDER_SETTINGS, ...(JSON.parse(raw) as Partial<ProviderSettings>) };
+    const rawGlobal = await readFile(SETTINGS_FILE, "utf8");
+    base = { ...base, ...(JSON.parse(rawGlobal) as Partial<ProviderSettings>) };
   } catch {
-    return { ...DEFAULT_PROVIDER_SETTINGS };
+    // Use defaults
+  }
+
+  if (uid) {
+    try {
+      await mkdir(USER_SETTINGS_DIR, { recursive: true });
+      const userPath = resolveSafeInside(USER_SETTINGS_DIR, `${uid}.json`);
+      const rawUser = await readFile(userPath, "utf8");
+      return { ...base, ...(JSON.parse(rawUser) as Partial<ProviderSettings>) };
+    } catch {
+      return base;
+    }
+  }
+  return base;
+}
+
+export async function saveProviderSettings(next: Partial<ProviderSettings>, uid?: string): Promise<ProviderSettings> {
+  const current = await getProviderSettings(uid);
+  const merged = { ...current, ...next };
+  if (uid) {
+    await mkdir(USER_SETTINGS_DIR, { recursive: true });
+    const userPath = resolveSafeInside(USER_SETTINGS_DIR, `${uid}.json`);
+    await atomicWriteJson(userPath, merged);
+    return merged;
+  }
+  await atomicWriteJson(SETTINGS_FILE, merged);
+  return merged;
+}
+
+export async function getUserProfileStore(uid: string): Promise<AccountProfile | null> {
+  try {
+    await mkdir(PROFILES_DIR, { recursive: true });
+    const path = resolveSafeInside(PROFILES_DIR, `${uid}.json`);
+    const raw = await readFile(path, "utf8");
+    return JSON.parse(raw) as AccountProfile;
+  } catch {
+    return null;
   }
 }
 
-export async function saveProviderSettings(next: Partial<ProviderSettings>): Promise<ProviderSettings> {
-  const current = await getProviderSettings();
-  const merged = { ...current, ...next };
-  await atomicWriteJson(SETTINGS_FILE, merged);
-  return merged;
+export async function saveUserProfileStore(uid: string, profile: AccountProfile): Promise<AccountProfile> {
+  await mkdir(PROFILES_DIR, { recursive: true });
+  const path = resolveSafeInside(PROFILES_DIR, `${uid}.json`);
+  const record: AccountProfile = {
+    ...profile,
+    uid,
+    updatedAt: new Date().toISOString(),
+  };
+  await atomicWriteJson(path, record);
+  return record;
+}
+
+export async function listUserProfilesStore(): Promise<AccountProfile[]> {
+  try {
+    await mkdir(PROFILES_DIR, { recursive: true });
+    const files = await readdir(PROFILES_DIR);
+    const profiles: AccountProfile[] = [];
+    for (const file of files) {
+      if (!file.endsWith(".json")) continue;
+      try {
+        const raw = await readFile(join(PROFILES_DIR, file), "utf8");
+        profiles.push(JSON.parse(raw) as AccountProfile);
+      } catch {
+        // Skip malformed profile JSON
+      }
+    }
+    return profiles;
+  } catch {
+    return [];
+  }
+}
+
+async function measureDirBytes(dirPath: string): Promise<{ files: number; bytes: number }> {
+  try {
+    const entries = await readdir(dirPath, { withFileTypes: true });
+    let files = 0;
+    let bytes = 0;
+    for (const entry of entries) {
+      const fullPath = join(dirPath, entry.name);
+      if (entry.isFile()) {
+        try {
+          const info = await stat(fullPath);
+          files += 1;
+          bytes += info.size;
+        } catch {
+          // Ignore disappeared file
+        }
+      } else if (entry.isDirectory()) {
+        const sub = await measureDirBytes(fullPath);
+        files += sub.files;
+        bytes += sub.bytes;
+      }
+    }
+    return { files, bytes };
+  } catch {
+    return { files: 0, bytes: 0 };
+  }
+}
+
+export async function getStorageStats() {
+  const [projects, assets, exportsStats, cache] = await Promise.all([
+    measureDirBytes(PROJECTS_DIR),
+    measureDirBytes(ASSETS_DIR),
+    measureDirBytes(EXPORTS_DIR),
+    measureDirBytes(CACHE_DIR),
+  ]);
+  return {
+    projectsFiles: projects.files,
+    projectsBytes: projects.bytes,
+    assetsFiles: assets.files,
+    assetsBytes: assets.bytes,
+    exportsFiles: exportsStats.files,
+    exportsBytes: exportsStats.bytes,
+    cacheFiles: cache.files,
+    cacheBytes: cache.bytes,
+    totalBytes: projects.bytes + assets.bytes + exportsStats.bytes + cache.bytes,
+  };
+}
+
+export async function getPublicFirebaseInfo(): Promise<{
+  projectId: string;
+  firestoreDatabaseId: string;
+  authDomain: string;
+}> {
+  try {
+    const raw = await readFile(join(ROOT_DIR, "firebase-applet-config.json"), "utf8");
+    const parsed = JSON.parse(raw) as {
+      projectId?: string;
+      firestoreDatabaseId?: string;
+      authDomain?: string;
+    };
+    return {
+      projectId: parsed.projectId || "",
+      firestoreDatabaseId: parsed.firestoreDatabaseId || "",
+      authDomain: parsed.authDomain || "",
+    };
+  } catch {
+    return { projectId: "", firestoreDatabaseId: "", authDomain: "" };
+  }
 }
 
 export async function listJobs(): Promise<JobRecord[]> {

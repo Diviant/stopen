@@ -6,12 +6,25 @@
     --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-sans: 'Manrope', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Arctic Ice Dark Palette (70-80% near-black + cold ice-blue accents) */
+    --arctic-canvas: #04070a;
+    --arctic-sidebar: #060a0f;
+    --arctic-surface: #080f16;
+    --arctic-inset: #05090e;
+    --arctic-abyss: #0b2a3d;
+    --arctic-fjord: #104e6f;
+    --arctic-steel: #1e7ea0;
+    --arctic-ice: #4db6d6;
+    --arctic-frost: #a9e4f7;
+    --arctic-white: #e6f8ff;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0b0d11;
-    color: #e6e9ef;
+    background-color: var(--arctic-canvas);
+    color: var(--arctic-white);
+    letter-spacing: 0.005em;
   }
 
   h1, h2, h3, h4 {
@@ -22,9 +35,14 @@
   .font-mono, .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  :focus-visible {
+    outline: 1.5px solid #4db6d6;
+    outline-offset: 2px;
+  }
 }
 
-/* Subtle custom scrollbars for studio panels */
+/* Arctic glacial scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -33,9 +51,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(77, 182, 214, 0.2);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.38);
+  background: rgba(77, 182, 214, 0.38);
 }

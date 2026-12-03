@@ -15,14 +15,14 @@ export function StatusText({
   switch (status) {
     case "approved":
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 whitespace-nowrap">
-          <Lock className="w-3.5 h-3.5 shrink-0" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A9E4F7] whitespace-nowrap">
+          <Lock className="w-3.5 h-3.5 shrink-0 text-[#4DB6D6]" />
           <span>{label ?? st.approved}</span>
         </span>
       );
     case "generated":
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4DB6D6] whitespace-nowrap">
           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
           <span>{label ?? st.generated}</span>
         </span>
@@ -30,8 +30,8 @@ export function StatusText({
     case "generating":
     case "queued":
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-400 whitespace-nowrap">
-          <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A9E4F7] whitespace-nowrap">
+          <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-[#4DB6D6]" />
           <span>{label ?? st.generating}</span>
         </span>
       );

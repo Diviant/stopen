@@ -176,7 +176,12 @@
       ],
       "approvedVariationId": "var-s2-starter",
       "imageStatus": "approved",
-      "audioStatus": "draft"
+      "audioStatus": "generated",
+      "audioUrl": "/data/assets/audio_proj-north-bridge_scene-2_1796271650603.wav",
+      "audioDurationMs": 12154,
+      "audioVoice": "Charon",
+      "audioSpeed": 1,
+      "audioProvider": "gemini"
     },
     {
       "id": "scene-3",
@@ -226,7 +231,12 @@
       ],
       "approvedVariationId": "var-s3-starter",
       "imageStatus": "approved",
-      "audioStatus": "draft"
+      "audioStatus": "generated",
+      "audioUrl": "/data/assets/audio_proj-north-bridge_scene-3_1796271653764.wav",
+      "audioDurationMs": 15105,
+      "audioVoice": "Charon",
+      "audioSpeed": 1,
+      "audioProvider": "gemini"
     },
     {
       "id": "scene-4",
@@ -275,7 +285,12 @@
       ],
       "approvedVariationId": "var-s4-starter",
       "imageStatus": "approved",
-      "audioStatus": "draft"
+      "audioStatus": "generated",
+      "audioUrl": "/data/assets/audio_proj-north-bridge_scene-4_1796271657160.wav",
+      "audioDurationMs": 16248,
+      "audioVoice": "Charon",
+      "audioSpeed": 1,
+      "audioProvider": "gemini"
     }
   ],
   "videoSettings": {
@@ -299,6 +314,19 @@
     "musicDucking": true
   },
   "exports": [
+    {
+      "id": "exp_1796271725014_295489",
+      "aspect": "16:9",
+      "resolution": 720,
+      "mp4Url": "/data/exports/exp_1796271725014_295489.mp4",
+      "srtUrl": "/data/exports/exp_1796271725014_295489.srt",
+      "metadataUrl": "/data/exports/exp_1796271725014_295489_youtube.txt",
+      "durationMs": 64709,
+      "fileSizeBytes": 13566295,
+      "cacheHits": 3,
+      "totalScenes": 4,
+      "createdAt": "2026-12-03T04:22:26.715Z"
+    },
     {
       "id": "exp_1796268095545_295489",
       "aspect": "16:9",
@@ -327,5 +355,5 @@
     }
   ],
   "createdAt": "2026-12-03T03:20:45.709Z",
-  "updatedAt": "2026-12-03T03:21:47.788Z"
+  "updatedAt": "2026-12-03T04:22:26.722Z"
 }

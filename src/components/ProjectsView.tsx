@@ -119,14 +119,14 @@ export function ProjectsView({
 
   return (
     <div className="space-y-8">
-      <section className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">{p.createTitle}</h2>
+            <h2 className="text-lg font-semibold text-[#E6F8FF]">{p.createTitle}</h2>
             <p className="text-xs text-slate-400">{p.createDesc}</p>
           </div>
-          <label className="cursor-pointer px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-2 whitespace-nowrap self-start">
-            <Upload className="w-3.5 h-3.5" />
+          <label className="cursor-pointer px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-2 whitespace-nowrap self-start transition-colors">
+            <Upload className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{p.importJson}</span>
             <input type="file" accept=".json" className="hidden" onChange={handleImportFile} />
           </label>
@@ -140,7 +140,7 @@ export function ProjectsView({
               value={idea}
               onChange={(e) => setIdea(e.target.value)}
               placeholder={p.ideaPlaceholder}
-              className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-amber-500"
+              className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3.5 py-2.5 text-sm text-[#E6F8FF] placeholder:text-slate-600 focus:outline-none focus:border-[#4DB6D6]"
               required
             />
           </div>
@@ -151,7 +151,7 @@ export function ProjectsView({
               <select
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 {SUPPORTED_GENRES.map((g) => (
                   <option key={g} value={g}>
@@ -166,7 +166,7 @@ export function ProjectsView({
                   value={customGenre}
                   onChange={(e) => setCustomGenre(e.target.value)}
                   placeholder={p.customGenrePlaceholder}
-                  className="mt-2 w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-1.5 text-xs text-slate-100"
+                  className="mt-2 w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
               )}
             </div>
@@ -176,7 +176,7 @@ export function ProjectsView({
               <select
                 value={storyStyle}
                 onChange={(e) => setStoryStyle(e.target.value)}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 {STORYTELLING_STYLES.map((st) => (
                   <option key={st} value={st}>
@@ -191,7 +191,7 @@ export function ProjectsView({
               <select
                 value={stylePresetKey}
                 onChange={(e) => setStylePresetKey(e.target.value)}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 {STYLE_PRESETS.map((sp) => (
                   <option key={sp.key} value={sp.key}>
@@ -206,7 +206,7 @@ export function ProjectsView({
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as NarrationLanguage)}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value="ru">{p.langRu}</option>
                 <option value="en">{p.langEn}</option>
@@ -217,7 +217,7 @@ export function ProjectsView({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                {p.durationLabel} ({duration} {p.minUnit})
+                {p.durationLabel} (<span className="tabular-nums">{duration}</span> {p.minUnit})
               </label>
               <input
                 type="range"
@@ -225,7 +225,7 @@ export function ProjectsView({
                 max={10}
                 value={duration}
                 onChange={(e) => setDuration(Number(e.target.value))}
-                className="w-full accent-amber-500 mt-1.5"
+                className="w-full accent-[#4DB6D6] mt-1.5"
               />
             </div>
 
@@ -234,7 +234,7 @@ export function ProjectsView({
               <select
                 value={voiceId}
                 onChange={(e) => setVoiceId(e.target.value)}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 {GEMINI_TTS_VOICES.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -249,7 +249,7 @@ export function ProjectsView({
               <select
                 value={aspect}
                 onChange={(e) => setAspect(e.target.value as VideoAspect)}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value="16:9">{p.format169}</option>
                 <option value="9:16">{p.format916}</option>
@@ -264,7 +264,7 @@ export function ProjectsView({
                 value={customStyleNotes}
                 onChange={(e) => setCustomStyleNotes(e.target.value)}
                 placeholder={p.customNotesPlaceholder}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
           </div>
@@ -276,7 +276,7 @@ export function ProjectsView({
                 value={blankTitle}
                 onChange={(e) => setBlankTitle(e.target.value)}
                 placeholder={p.blankPlaceholder}
-                className="rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100 w-60"
+                className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] w-60 focus:outline-none focus:border-[#4DB6D6]"
               />
               <button
                 type="button"
@@ -285,9 +285,9 @@ export function ProjectsView({
                   await onCreateBlank(blankTitle.trim(), genre === "__custom__" ? "Adventure" : genre, language);
                   setBlankTitle("");
                 }}
-                className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="px-3 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 text-[#4DB6D6]" />
                 <span>{p.createBlank}</span>
               </button>
             </div>
@@ -295,7 +295,7 @@ export function ProjectsView({
             <button
               type="submit"
               disabled={!idea.trim() || Boolean(busyAction)}
-              className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+              className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               <span>{busyAction === "generate-story" ? p.generatingStoryBtn : p.generateStoryBtn}</span>
@@ -306,10 +306,10 @@ export function ProjectsView({
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold text-slate-200">
-            {p.libraryTitle} ({filtered.length})
+          <h3 className="text-sm font-semibold text-[#E6F8FF]">
+            {p.libraryTitle} (<span className="tabular-nums">{filtered.length}</span>)
           </h3>
-          <div className="flex items-center gap-1 p-1 bg-[#12161F] border border-slate-800 rounded-lg overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 p-1 bg-[#080F16] border border-[#0B2A3D] rounded-lg overflow-x-auto max-w-full">
             {["all", "Post-apocalyptic", "Survival", "Horror", "Mysteries", "Science fiction", "Fantasy"].map(
               (f) => (
                 <button
@@ -317,7 +317,9 @@ export function ProjectsView({
                   type="button"
                   onClick={() => setGenreFilter(f)}
                   className={`px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap transition-colors ${
-                    genreFilter === f ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:text-slate-200"
+                    genreFilter === f
+                      ? "bg-[#0B2A3D] text-[#E6F8FF] border border-[#1E7EA0]/60"
+                      : "text-slate-400 hover:text-[#A9E4F7]"
                   }`}
                 >
                   {f === "all" ? p.allGenres : translateGenre(f, lang)}
@@ -334,12 +336,12 @@ export function ProjectsView({
             return (
               <div
                 key={proj.id}
-                className={`bg-[#12161F] border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
-                  isActive ? "border-amber-500/70" : "border-slate-800/80"
+                className={`bg-[#080F16] border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
+                  isActive ? "border-[#4DB6D6]/75" : "border-[#0B2A3D] hover:border-[#104E6F]"
                 }`}
               >
                 <div className="flex gap-4">
-                  <div className="w-28 h-20 rounded-lg overflow-hidden bg-slate-900 border border-slate-800 shrink-0 flex items-center justify-center">
+                  <div className="w-28 h-20 rounded-lg overflow-hidden bg-[#05090E] border border-[#0B2A3D] shrink-0 flex items-center justify-center">
                     {thumb ? (
                       <img
                         src={thumb}
@@ -361,19 +363,19 @@ export function ProjectsView({
                         {proj.scenes.length} {t.common.scenes}
                       </span>
                     </div>
-                    <h4 className="text-base font-semibold text-slate-100 truncate">{proj.title}</h4>
+                    <h4 className="text-base font-semibold text-[#E6F8FF] truncate">{proj.title}</h4>
                     <p className="text-xs text-slate-400 line-clamp-2">{proj.premise || p.noPremise}</p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-slate-800/70">
+                <div className="flex items-center justify-between pt-3 border-t border-[#0B2A3D]/80">
                   <button
                     type="button"
                     onClick={() => onSelectProject(proj.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                       isActive
-                        ? "bg-amber-500/15 text-amber-300 border border-amber-500/40"
-                        : "bg-slate-800 hover:bg-slate-700 text-slate-100"
+                        ? "bg-[#104E6F]/45 text-[#A9E4F7] border border-[#4DB6D6]/50"
+                        : "bg-[#0B2A3D]/55 hover:bg-[#104E6F]/65 text-[#E6F8FF]"
                     }`}
                   >
                     <FolderOpen className="w-3.5 h-3.5" />
@@ -384,7 +386,7 @@ export function ProjectsView({
                     <button
                       type="button"
                       onClick={() => handleExportJson(proj)}
-                      className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+                      className="p-2 rounded-lg text-slate-400 hover:text-[#A9E4F7] hover:bg-[#0B2A3D]/50 transition-colors"
                       title={t.common.download}
                     >
                       <Download className="w-4 h-4" />
@@ -392,7 +394,7 @@ export function ProjectsView({
                     <button
                       type="button"
                       onClick={() => onDuplicate(proj.id)}
-                      className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+                      className="p-2 rounded-lg text-slate-400 hover:text-[#A9E4F7] hover:bg-[#0B2A3D]/50 transition-colors"
                       title={t.common.duplicate}
                     >
                       <Copy className="w-4 h-4" />
@@ -401,7 +403,7 @@ export function ProjectsView({
                       <button
                         type="button"
                         onClick={() => onDelete(proj.id)}
-                        className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800"
+                        className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors"
                         title={t.common.delete}
                       >
                         <Trash2 className="w-4 h-4" />

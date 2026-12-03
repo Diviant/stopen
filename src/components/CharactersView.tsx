@@ -87,23 +87,23 @@ export function CharactersView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">{c.title}</h2>
+          <h2 className="text-lg font-semibold text-[#E6F8FF]">{c.title}</h2>
           <p className="text-xs text-slate-400">{c.desc}</p>
         </div>
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={addCharacter}
-            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-[#4DB6D6]" />
             <span>{c.addCharacter}</span>
           </button>
           <button
             type="button"
             disabled={Boolean(busyAction)}
             onClick={() => onSaveProject({ ...project, characters })}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>{busyAction === "save-project" ? t.common.saving : c.saveBible}</span>
@@ -114,7 +114,7 @@ export function CharactersView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <aside className="lg:col-span-4 space-y-2">
           {characters.length === 0 ? (
-            <div className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 text-center text-xs text-slate-400">
+            <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 text-center text-xs text-slate-400">
               {c.emptyList}
             </div>
           ) : (
@@ -128,11 +128,11 @@ export function CharactersView({
                   onClick={() => setSelectedId(char.id)}
                   className={`w-full text-left p-3.5 rounded-xl border transition-colors flex items-center gap-3.5 ${
                     isSelected
-                      ? "bg-[#171D28] border-amber-500/70"
-                      : "bg-[#12161F] border-slate-800/80 hover:border-slate-700"
+                      ? "bg-[#0B2A3D]/55 border-[#4DB6D6]/75"
+                      : "bg-[#080F16] border-[#0B2A3D] hover:border-[#104E6F]"
                   }`}
                 >
-                  <div className="w-12 h-14 rounded-lg overflow-hidden bg-slate-900 border border-slate-800 shrink-0 flex items-center justify-center">
+                  <div className="w-12 h-14 rounded-lg overflow-hidden bg-[#05090E] border border-[#0B2A3D] shrink-0 flex items-center justify-center">
                     {char.referenceImages[0] ? (
                       <img
                         src={char.referenceImages[0]}
@@ -145,8 +145,8 @@ export function CharactersView({
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold text-slate-100 truncate">{char.name}</div>
-                    <div className="text-xs text-slate-400 truncate">
+                    <div className="text-sm font-semibold text-[#E6F8FF] truncate">{char.name}</div>
+                    <div className="text-xs text-slate-400 truncate tabular-nums">
                       {translateRole(char.role, lang)} · {sceneCount} {t.common.scenes} · {char.referenceImages.length}{" "}
                       {lang === "ru" ? "реф." : "ref"}
                     </div>
@@ -159,11 +159,11 @@ export function CharactersView({
 
         <section className="lg:col-span-8">
           {active ? (
-            <div className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-800/70">
+            <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#0B2A3D]/80">
                 <div>
-                  <div className="text-xs font-mono text-slate-500">ID: {active.id}</div>
-                  <h3 className="text-lg font-semibold text-slate-100 mt-0.5">{active.name}</h3>
+                  <div className="text-xs font-mono text-[#4DB6D6]">ID: {active.id}</div>
+                  <h3 className="text-lg font-semibold text-[#E6F8FF] mt-0.5">{active.name}</h3>
                   <p className="text-xs text-slate-400 mt-1">
                     {c.presentIn}{" "}
                     {appearedScenes.length > 0
@@ -176,7 +176,7 @@ export function CharactersView({
                 <button
                   type="button"
                   onClick={() => removeCharacter(active.id)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800"
+                  className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors"
                   title={t.common.delete}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -190,7 +190,7 @@ export function CharactersView({
                     type="text"
                     value={active.name}
                     onChange={(e) => updateActive({ name: e.target.value })}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
                 <div>
@@ -200,7 +200,7 @@ export function CharactersView({
                     onChange={(e) =>
                       updateActive({ role: e.target.value as CharacterProfile["role"] })
                     }
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   >
                     <option value="protagonist">{translateRole("protagonist", lang)}</option>
                     <option value="antagonist">{translateRole("antagonist", lang)}</option>
@@ -215,7 +215,7 @@ export function CharactersView({
                     value={active.ageDescription}
                     onChange={(e) => updateActive({ ageDescription: e.target.value })}
                     placeholder={lang === "ru" ? "напр. 28 лет" : "e.g. 28 years old"}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
               </div>
@@ -226,7 +226,7 @@ export function CharactersView({
                   rows={2}
                   value={active.description}
                   onChange={(e) => updateActive({ description: e.target.value })}
-                  className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                  className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
               </div>
 
@@ -238,7 +238,7 @@ export function CharactersView({
                     value={active.physicalAppearance}
                     onChange={(e) => updateActive({ physicalAppearance: e.target.value })}
                     placeholder={c.appearancePlaceholder}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
                 <div>
@@ -248,7 +248,7 @@ export function CharactersView({
                     value={active.clothing}
                     onChange={(e) => updateActive({ clothing: e.target.value })}
                     placeholder={c.clothingPlaceholder}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
               </div>
@@ -267,7 +267,7 @@ export function CharactersView({
                           .filter(Boolean),
                       })
                     }
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
                 <div>
@@ -283,18 +283,18 @@ export function CharactersView({
                           .filter(Boolean),
                       })
                     }
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800/70">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#0B2A3D]/80">
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">{c.voiceAssign}</label>
                   <select
                     value={active.voiceId ?? "Charon"}
                     onChange={(e) => updateActive({ voiceId: e.target.value })}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   >
                     {GEMINI_TTS_VOICES.map((v) => (
                       <option key={v.id} value={v.id}>
@@ -305,7 +305,7 @@ export function CharactersView({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">
-                    {c.voiceSpeed} ({(active.voiceSpeed ?? 1.0).toFixed(2)}x)
+                    {c.voiceSpeed} (<span className="tabular-nums">{(active.voiceSpeed ?? 1.0).toFixed(2)}x</span>)
                   </label>
                   <input
                     type="range"
@@ -314,26 +314,26 @@ export function CharactersView({
                     step={0.05}
                     value={active.voiceSpeed ?? 1.0}
                     onChange={(e) => updateActive({ voiceSpeed: Number(e.target.value) })}
-                    className="w-full accent-amber-500 mt-2"
+                    className="w-full accent-[#4DB6D6] mt-2"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3 pt-2 border-t border-slate-800/70">
+              <div className="space-y-3 pt-2 border-t border-[#0B2A3D]/80">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-200">{c.refsTitle}</h4>
+                    <h4 className="text-xs font-semibold text-[#E6F8FF]">{c.refsTitle}</h4>
                     <p className="text-[11px] text-slate-500">{c.refsDesc}</p>
                   </div>
-                  <label className="cursor-pointer px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                    <Upload className="w-3.5 h-3.5" />
+                  <label className="cursor-pointer px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+                    <Upload className="w-3.5 h-3.5 text-[#4DB6D6]" />
                     <span>{uploading ? t.common.uploading : c.uploadPortrait}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleRefUpload} />
                   </label>
                 </div>
 
                 {active.referenceImages.length === 0 ? (
-                  <p className="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-800 rounded-lg">
+                  <p className="text-xs text-slate-500 py-4 text-center border border-dashed border-[#0B2A3D] rounded-lg">
                     {c.noRefs}
                   </p>
                 ) : (
@@ -341,7 +341,7 @@ export function CharactersView({
                     {active.referenceImages.map((url, idx) => (
                       <div
                         key={`${url}-${idx}`}
-                        className="relative w-28 h-36 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 group"
+                        className="relative w-28 h-36 rounded-lg overflow-hidden border border-[#104E6F] bg-[#05090E] group"
                       >
                         <img
                           src={url}

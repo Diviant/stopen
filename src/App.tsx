@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+import { onAuthStateChanged, type User } from "firebase/auth";
 import {
   BookOpen,
   Clapperboard,
+  Coins,
+  CreditCard,
   Download,
   Film,
   FolderKanban,
@@ -9,10 +12,15 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   Mic,
+  UserCircle2,
   Users,
   X,
 } from "lucide-react";
+import { AccountView } from "./components/AccountView.tsx";
+import { AdminView } from "./components/AdminView.tsx";
 import { AudioStudioView } from "./components/AudioStudioView.tsx";
+import { AuthView } from "./components/AuthView.tsx";
+import { BillingView } from "./components/BillingView.tsx";
 import { CharactersView } from "./components/CharactersView.tsx";
 import { DashboardView, type NavTab } from "./components/DashboardView.tsx";
 import { ExportSettingsView } from "./components/ExportSettingsView.tsx";
@@ -21,9 +29,29 @@ import { ProjectsView } from "./components/ProjectsView.tsx";
 import { StoryboardView } from "./components/StoryboardView.tsx";
 import { StoryEditorView } from "./components/StoryEditorView.tsx";
 import { VideoEditorView } from "./components/VideoEditorView.tsx";
-import { api, type ProviderHealthPayload } from "./lib/api.ts";
+import type { BillingCycle, PlanId } from "./config/billingConfig.ts";
+import { api, setAuthTokenGetter, type ProviderHealthPayload } from "./lib/api.ts";
+import {
+  applyCreditTopup,
+  applyPlanChange,
+  createInitialBillingState,
+  loadBillingState,
+  recordProductionUsage,
+  saveBillingState,
+  type UserBillingState,
+} from "./lib/billingStore.ts";
+import {
+  auth,
+  isVerifiedAdminAccount,
+  loadOrCreateUserProfile,
+  logoutUser,
+  resendVerification,
+  sanitizeHttpUrl,
+  saveUserProfile,
+} from "./lib/firebase.ts";
 import { TRANSLATIONS, type UiLang } from "./lib/i18n.ts";
 import type {
+  AccountProfile,
   ApiLogRecord,
   ImageProviderKind,
   JobRecord,
@@ -44,6 +72,8 @@ const NAV_DEF: { id: NavTab; icon: React.ComponentType<{ className?: string }> }
   { id: "audio", icon: Mic },
   { id: "video", icon: Film },
   { id: "export", icon: Download },
+  { id: "billing", icon: CreditCard },
+  { id: "account", icon: UserCircle2 },
 ];
 
 export default function App() {
@@ -54,6 +84,10 @@ export default function App() {
       return "ru";
     }
   });
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [accountProfile, setAccountProfile] = useState<AccountProfile | null>(null);
+  const [fatalError, setFatalError] = useState<Error | null>(null);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState<ProjectData[]>([]);
@@ -65,6 +99,11 @@ export default function App() {
   const [logs, setLogs] = useState<ApiLogRecord[]>([]);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [toast, setToast] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [billing, setBilling] = useState<UserBillingState>(() => createInitialBillingState());
+
+  if (fatalError) {
+    throw fatalError;
+  }
 
   const t = TRANSLATIONS[lang];
 
@@ -95,9 +134,56 @@ export default function App() {
   }
 
   useEffect(() => {
-    refreshAll()
-      .catch((err) => setToast({ kind: "error", text: err instanceof Error ? err.message : String(err) }))
-      .finally(() => setLoading(false));
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        setAuthTokenGetter(null);
+        setAuthUser(null);
+        setAccountProfile(null);
+        setProjects([]);
+        setSettings(null);
+        setHealth(null);
+        setJobs([]);
+        setLogs([]);
+        setActiveProjectId("");
+        setSelectedSceneId("");
+        setAuthLoading(false);
+        setLoading(false);
+        return;
+      }
+
+      setAuthLoading(false);
+      setLoading(true);
+      setAuthUser(fbUser);
+      setBilling(loadBillingState(fbUser.uid));
+      setAuthTokenGetter(() => fbUser.getIdToken());
+
+      try {
+        await refreshAll();
+        const serverProfile = await api.getAccountProfile();
+        const isAuthoritativeAdmin = serverProfile.role === "admin" || isVerifiedAdminAccount(fbUser);
+        if (fbUser.emailVerified) {
+          const fsProfile = await loadOrCreateUserProfile(fbUser, lang);
+          setAccountProfile({
+            ...serverProfile,
+            ...fsProfile,
+            role: isAuthoritativeAdmin ? "admin" : fsProfile.role,
+          });
+        } else {
+          setAccountProfile(serverProfile);
+        }
+      } catch (err) {
+        const errObj = err instanceof Error ? err : new Error(String(err));
+        if (errObj.message.includes('"operationType"')) {
+          setFatalError(errObj);
+        } else {
+          setToast({ kind: "error", text: errObj.message });
+        }
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    return () => unsubscribe();
   }, []);
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0] ?? null;
@@ -113,10 +199,30 @@ export default function App() {
     });
   }
 
+  const isAdmin = Boolean(
+    authUser &&
+      accountProfile?.role === "admin" &&
+      isVerifiedAdminAccount(authUser),
+  );
+
   async function syncTelemetry() {
-    const [j, l] = await Promise.all([api.getJobs(), api.getLogs()]);
-    setJobs(j);
-    setLogs(l);
+    try {
+      const jobsPromise = api.getJobs();
+      const logsPromise = isAdmin ? api.getLogs() : Promise.resolve([]);
+      const [jRes, lRes] = await Promise.allSettled([jobsPromise, logsPromise]);
+      if (jRes.status === "fulfilled") setJobs(jRes.value);
+      if (lRes.status === "fulfilled") setLogs(lRes.value);
+    } catch {
+      // Telemetry refresh is best-effort and must never surface an unhandled rejection
+    }
+  }
+
+  async function safeRefreshAll(preferredProjectId?: string) {
+    try {
+      await refreshAll(preferredProjectId);
+    } catch {
+      // Ignore fallback refresh errors so the primary error toast remains intact
+    }
   }
 
   async function handleSaveProject(next: ProjectData) {
@@ -156,6 +262,16 @@ export default function App() {
           ? `Создана история «${created.title}» (${created.scenes.length} ${t.common.scenes}).`
           : `Generated "${created.title}" with ${created.scenes.length} scenes.`,
       );
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: "story",
+            creditLabel: `Story & Characters (${created.scenes.length} ${t.common.scenes})`,
+            tokenOperation: "story",
+            projectTitle: created.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
@@ -172,6 +288,16 @@ export default function App() {
       const updated = await api.regenerateChapter(activeProject.id, chapterId, direction);
       replaceProjectInState(updated);
       notify("ok", t.toasts.chapterRegen);
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: "chapter",
+            creditLabel: "Chapter Rewrite",
+            tokenOperation: "chapter",
+            projectTitle: updated.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
@@ -188,6 +314,16 @@ export default function App() {
       const updated = await api.polishScene(activeProject.id, sceneId);
       replaceProjectInState(updated);
       notify("ok", t.toasts.scenePolished);
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: null,
+            creditLabel: "Scene Visual Polish",
+            tokenOperation: "polish",
+            projectTitle: updated.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
@@ -206,10 +342,20 @@ export default function App() {
       const updated = await api.generateSceneImage(activeProject.id, sceneId, opts);
       replaceProjectInState(updated);
       notify("ok", t.toasts.imageGenerated);
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: "image",
+            creditCount: opts.count,
+            creditLabel: `Scene Illustration (${opts.count}x)`,
+            projectTitle: updated.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
-      await refreshAll(activeProject.id);
+      await safeRefreshAll(activeProject.id);
     } finally {
       setBusyAction(null);
     }
@@ -239,10 +385,19 @@ export default function App() {
       const updated = await api.generateSceneAudio(activeProject.id, sceneId, opts);
       replaceProjectInState(updated);
       notify("ok", t.toasts.audioGenerated);
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: "audio",
+            creditLabel: "Scene Narration TTS",
+            projectTitle: updated.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
-      await refreshAll(activeProject.id);
+      await safeRefreshAll(activeProject.id);
     } finally {
       setBusyAction(null);
     }
@@ -252,9 +407,23 @@ export default function App() {
     if (!activeProject) return;
     setBusyAction("audio-all");
     try {
+      const missingCount = Math.max(
+        1,
+        activeProject.scenes.filter((s) => (onlyMissing ? !s.audioUrl && s.audioStatus !== "approved" : s.audioStatus !== "approved")).length,
+      );
       const updated = await api.generateAllAudio(activeProject.id, onlyMissing);
       replaceProjectInState(updated);
       notify("ok", t.toasts.audioAllGenerated);
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: "audio",
+            creditCount: missingCount,
+            creditLabel: `Batch Narration (${missingCount})`,
+            projectTitle: updated.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
@@ -272,6 +441,15 @@ export default function App() {
       replaceProjectInState(updated);
       setTab("export");
       notify("ok", t.toasts.videoRendered);
+      if (authUser) {
+        setBilling((prev) =>
+          recordProductionUsage(authUser.uid, prev, {
+            creditAction: "video",
+            creditLabel: `FFmpeg Render (${updated.videoSettings.resolution}p)`,
+            projectTitle: updated.title,
+          }),
+        );
+      }
       await syncTelemetry();
     } catch (err) {
       notify("error", err instanceof Error ? err.message : String(err));
@@ -281,23 +459,130 @@ export default function App() {
     }
   }
 
+  async function handleSaveAccountProfile(
+    updates: Pick<
+      AccountProfile,
+      "displayName" | "photoURL" | "bio" | "studioName" | "preferredLanguage" | "defaultNarrationLanguage" | "defaultVoiceId"
+    >,
+  ) {
+    if (!authUser) return;
+    setBusyAction("save-profile");
+    try {
+      const serverSaved = await api.saveAccountProfile(updates);
+      const isAuthoritativeAdmin = serverSaved.role === "admin" || isVerifiedAdminAccount(authUser);
+      if (authUser.emailVerified) {
+        const fsSaved = await saveUserProfile(authUser, updates);
+        setAccountProfile({
+          ...serverSaved,
+          ...fsSaved,
+          role: isAuthoritativeAdmin ? "admin" : fsSaved.role,
+        });
+      } else {
+        setAccountProfile(serverSaved);
+      }
+      notify("ok", t.toasts.profileSaved);
+    } catch (err) {
+      const errObj = err instanceof Error ? err : new Error(String(err));
+      if (errObj.message.includes('"operationType"')) {
+        setFatalError(errObj);
+      } else {
+        notify("error", errObj.message);
+      }
+    } finally {
+      setBusyAction(null);
+    }
+  }
+
+  async function handleResendVerification() {
+    if (!authUser) return;
+    setBusyAction("verify-resend");
+    try {
+      await resendVerification(authUser);
+      notify("ok", t.toasts.verificationSent);
+    } catch (err) {
+      notify("error", err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusyAction(null);
+    }
+  }
+
+  async function handleCheckVerification() {
+    if (!authUser) return;
+    setBusyAction("verify-check");
+    try {
+      await authUser.reload();
+        const refreshed = auth.currentUser;
+        if (refreshed?.emailVerified) {
+          setAuthTokenGetter(() => refreshed.getIdToken(true));
+          const serverProfile = await api.getAccountProfile();
+          const fsProfile = await saveUserProfile(refreshed, {
+            displayName: accountProfile?.displayName || refreshed.displayName || "Author",
+            photoURL: accountProfile?.photoURL || refreshed.photoURL || "",
+            bio: accountProfile?.bio || "",
+            studioName: accountProfile?.studioName || "",
+            preferredLanguage: accountProfile?.preferredLanguage || lang,
+            defaultNarrationLanguage: accountProfile?.defaultNarrationLanguage || lang,
+            defaultVoiceId: accountProfile?.defaultVoiceId || "Charon",
+          });
+          const isAuthoritativeAdmin = serverProfile.role === "admin" || isVerifiedAdminAccount(refreshed);
+          setAccountProfile({
+            ...serverProfile,
+            ...fsProfile,
+            role: isAuthoritativeAdmin ? "admin" : fsProfile.role,
+          });
+          setAuthUser(refreshed);
+          notify("ok", t.account.verifiedLabel);
+        } else {
+        notify("error", t.account.unverifiedLabel);
+      }
+    } catch (err) {
+      notify("error", err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusyAction(null);
+    }
+  }
+
+  async function handleSignOut() {
+    setBusyAction("signout");
+    try {
+      await logoutUser();
+      setTab("dashboard");
+    } catch (err) {
+      notify("error", err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusyAction(null);
+    }
+  }
+
   const currentNavLabel = t.nav[tab];
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#04070A] text-[#A9E4F7] flex items-center justify-center text-sm">
+        {t.common.loadingWorkspace}
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return <AuthView lang={lang} onChangeLang={changeLang} />;
+  }
 
   if (loading || !settings) {
     return (
-      <div className="min-h-screen bg-[#0B0D11] text-slate-300 flex items-center justify-center text-sm">
+      <div className="min-h-screen bg-[#04070A] text-[#A9E4F7] flex items-center justify-center text-sm">
         {t.common.loadingWorkspace}
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-[#E6E9EF] flex">
+    <div className="min-h-screen bg-[#04070A] text-[#E6F8FF] flex">
       {/* Left Studio Sidebar */}
-      <aside className="w-60 shrink-0 border-r border-slate-800/80 bg-[#0E1117] flex flex-col justify-between sticky top-0 h-screen">
+      <aside className="w-60 shrink-0 border-r border-[#0B2A3D] bg-[#060A0F] flex flex-col justify-between sticky top-0 h-screen">
         <div className="p-4 space-y-6">
           <div className="px-2 pt-1">
-            <div className="text-base font-bold tracking-tight text-slate-100 whitespace-nowrap">
+            <div className="text-base font-bold tracking-tight text-[#E6F8FF] whitespace-nowrap">
               {t.brand}
             </div>
           </div>
@@ -313,11 +598,11 @@ export default function App() {
                   onClick={() => setTab(item.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? "bg-amber-500/15 text-amber-300"
-                      : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/50"
+                      ? "bg-[#0B2A3D] text-[#E6F8FF] border border-[#1E7EA0]/60"
+                      : "text-slate-400 hover:text-[#A9E4F7] hover:bg-[#0B2A3D]/40 border border-transparent"
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#4DB6D6]" : ""}`} />
                   <span>{t.nav[item.id]}</span>
                 </button>
               );
@@ -325,18 +610,33 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-800/80 space-y-3 text-xs">
+        <div className="p-4 border-t border-[#0B2A3D] space-y-3 text-xs">
+          {/* Quick Credits Pill-Free Readout */}
+          <button
+            type="button"
+            onClick={() => setTab("billing")}
+            className="w-full px-2.5 py-2 rounded-lg bg-[#080F16] border border-[#0B2A3D] hover:border-[#1E7EA0]/70 flex items-center justify-between gap-2 transition-colors"
+          >
+            <span className="text-[11px] text-slate-400 flex items-center gap-1.5">
+              <Coins className="w-3.5 h-3.5 text-[#4DB6D6]" />
+              <span>{t.billing.creditsWidgetTitle}</span>
+            </span>
+            <span className="font-mono font-semibold text-[#A9E4F7] tabular-nums">
+              {billing.creditsBalance.toLocaleString()}
+            </span>
+          </button>
+
           <div>
             <div className="text-[11px] text-slate-500 flex items-center gap-1.5 mb-1.5">
               <Globe className="w-3.5 h-3.5" />
               <span>{t.interfaceLanguage}</span>
             </div>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#0B0D11] border border-slate-800">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#05090E] border border-[#0B2A3D]">
               <button
                 type="button"
                 onClick={() => changeLang("ru")}
                 className={`py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                  lang === "ru" ? "bg-amber-500 text-slate-950" : "text-slate-400 hover:text-slate-200"
+                  lang === "ru" ? "bg-[#4DB6D6] text-[#04070A]" : "text-slate-400 hover:text-[#A9E4F7]"
                 }`}
               >
                 Русский
@@ -345,7 +645,7 @@ export default function App() {
                 type="button"
                 onClick={() => changeLang("en")}
                 className={`py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                  lang === "en" ? "bg-amber-500 text-slate-950" : "text-slate-400 hover:text-slate-200"
+                  lang === "en" ? "bg-[#4DB6D6] text-[#04070A]" : "text-slate-400 hover:text-[#A9E4F7]"
                 }`}
               >
                 English
@@ -353,14 +653,43 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-800/70 text-slate-500 space-y-0.5">
-            <div className="truncate font-medium text-slate-300">
-              {activeProject ? activeProject.title : lang === "ru" ? "Нет проекта" : "No Project"}
-            </div>
-            <div className="tabular-nums">
-              {activeProject
-                ? `${activeProject.scenes.length} ${t.common.scenes} · ${activeProject.narrationLanguage.toUpperCase()}`
-                : ""}
+          <div className="pt-2 border-t border-[#0B2A3D] space-y-2.5">
+            <button
+              type="button"
+              onClick={() => setTab("account")}
+              className="w-full flex items-center gap-2.5 text-left rounded-lg p-1.5 -mx-1.5 hover:bg-[#0B2A3D]/50 transition-colors"
+            >
+              {sanitizeHttpUrl(accountProfile?.photoURL || authUser.photoURL || "") ? (
+                <img
+                  src={sanitizeHttpUrl(accountProfile?.photoURL || authUser.photoURL || "")}
+                  alt={accountProfile?.displayName || "Avatar"}
+                  referrerPolicy="no-referrer"
+                  className="w-7 h-7 rounded-md object-cover border border-[#104E6F] shrink-0"
+                />
+              ) : (
+                <div className="w-7 h-7 rounded-md bg-[#0B2A3D] border border-[#1E7EA0]/60 flex items-center justify-center text-[11px] font-bold text-[#A9E4F7] shrink-0">
+                  {(accountProfile?.displayName || authUser.email || "U").slice(0, 2).toUpperCase()}
+                </div>
+              )}
+              <div className="min-w-0">
+                <div className="truncate text-xs font-medium text-[#E6F8FF]">
+                  {accountProfile?.displayName || authUser.displayName || authUser.email}
+                </div>
+                <div className="truncate text-[11px] text-slate-500">
+                  {t.nav.account}
+                </div>
+              </div>
+            </button>
+
+            <div className="pt-2 border-t border-[#0B2A3D]/80 text-slate-500 space-y-0.5">
+              <div className="truncate font-medium text-slate-300">
+                {activeProject ? activeProject.title : lang === "ru" ? "Нет проекта" : "No Project"}
+              </div>
+              <div className="tabular-nums">
+                {activeProject
+                  ? `${activeProject.scenes.length} ${t.common.scenes} · ${activeProject.narrationLanguage.toUpperCase()}`
+                  : ""}
+              </div>
             </div>
           </div>
         </div>
@@ -369,13 +698,13 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar Contract: Breadcrumb Left — 1 Primary Action Right */}
-        <header className="h-14 border-b border-slate-800/80 px-6 flex items-center justify-between gap-8 bg-[#0B0D11]/95 sticky top-0 z-20 backdrop-blur">
+        <header className="h-14 border-b border-[#0B2A3D] px-6 flex items-center justify-between gap-8 bg-[#04070A]/95 sticky top-0 z-20 backdrop-blur">
           <div className="flex items-center gap-2 text-xs text-slate-400 min-w-0">
-            <span className="text-slate-200 font-medium whitespace-nowrap">{t.topbar.projectsCrumb}</span>
+            <span className="text-[#A9E4F7] font-medium whitespace-nowrap">{t.topbar.projectsCrumb}</span>
             <span aria-hidden="true">/</span>
             <span className="truncate max-w-xs">{activeProject?.title ?? t.topbar.workspaceFallback}</span>
             <span aria-hidden="true">/</span>
-            <span className="text-slate-100 font-medium whitespace-nowrap">{currentNavLabel}</span>
+            <span className="text-[#E6F8FF] font-medium whitespace-nowrap">{currentNavLabel}</span>
           </div>
 
           <div className="shrink-0">
@@ -383,7 +712,7 @@ export default function App() {
               type="button"
               disabled={Boolean(busyAction) || !activeProject}
               onClick={handleRenderVideo}
-              className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 whitespace-nowrap transition-colors"
+              className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] disabled:opacity-50 whitespace-nowrap transition-colors shadow-[0_0_16px_rgba(77,182,214,0.16)]"
             >
               {busyAction === "render-video" ? t.topbar.renderingMp4 : t.topbar.exportVideo}
             </button>
@@ -396,7 +725,7 @@ export default function App() {
             className={`mx-6 mt-4 px-4 py-2.5 rounded-lg border text-xs flex items-center justify-between gap-4 ${
               toast.kind === "error"
                 ? "bg-rose-950/50 border-rose-800/80 text-rose-200"
-                : "bg-emerald-950/40 border-emerald-800/70 text-emerald-200"
+                : "bg-[#0B2A3D]/60 border-[#1E7EA0]/80 text-[#E6F8FF]"
             }`}
           >
             <span>{toast.text}</span>
@@ -414,11 +743,16 @@ export default function App() {
               health={health}
               jobs={jobs}
               logs={logs}
+              billing={billing}
               busyAction={busyAction}
               onNavigate={setTab}
               onRefreshHealth={async () => {
-                setHealth(await api.getHealth());
-                notify("ok", t.toasts.healthRefreshed);
+                try {
+                  setHealth(await api.getHealth());
+                  notify("ok", t.toasts.healthRefreshed);
+                } catch (err) {
+                  notify("error", err instanceof Error ? err.message : String(err));
+                }
               }}
               onSynthesizeAllAudio={() => handleGenerateAllAudio(true)}
               onRenderVideo={handleRenderVideo}
@@ -448,43 +782,59 @@ export default function App() {
               }}
               onGenerateStory={handleGenerateStory}
               onCreateBlank={async (title, genre, narLang) => {
-                const created = await api.createProject({ title, genre, narrationLanguage: narLang });
-                replaceProjectInState(created);
-                setActiveProjectId(created.id);
-                setTab("story");
-                notify(
-                  "ok",
-                  lang === "ru"
-                    ? `Создан пустой проект «${created.title}».`
-                    : `Created blank project "${created.title}".`,
-                );
+                try {
+                  const created = await api.createProject({ title, genre, narrationLanguage: narLang });
+                  replaceProjectInState(created);
+                  setActiveProjectId(created.id);
+                  setTab("story");
+                  notify(
+                    "ok",
+                    lang === "ru"
+                      ? `Создан пустой проект «${created.title}».`
+                      : `Created blank project "${created.title}".`,
+                  );
+                } catch (err) {
+                  notify("error", err instanceof Error ? err.message : String(err));
+                }
               }}
               onDuplicate={async (id) => {
-                const copy = await api.duplicateProject(id);
-                replaceProjectInState(copy);
-                setActiveProjectId(copy.id);
-                notify(
-                  "ok",
-                  lang === "ru"
-                    ? `Проект дублирован как «${copy.title}».`
-                    : `Duplicated project as "${copy.title}".`,
-                );
+                try {
+                  const copy = await api.duplicateProject(id);
+                  replaceProjectInState(copy);
+                  setActiveProjectId(copy.id);
+                  notify(
+                    "ok",
+                    lang === "ru"
+                      ? `Проект дублирован как «${copy.title}».`
+                      : `Duplicated project as "${copy.title}".`,
+                  );
+                } catch (err) {
+                  notify("error", err instanceof Error ? err.message : String(err));
+                }
               }}
               onDelete={async (id) => {
-                await api.deleteProject(id);
-                await refreshAll();
-                notify("ok", t.toasts.deleted);
+                try {
+                  await api.deleteProject(id);
+                  await refreshAll();
+                  notify("ok", t.toasts.deleted);
+                } catch (err) {
+                  notify("error", err instanceof Error ? err.message : String(err));
+                }
               }}
               onImportJson={async (proj) => {
-                const created = await api.createProject(proj);
-                replaceProjectInState(created);
-                setActiveProjectId(created.id);
-                notify(
-                  "ok",
-                  lang === "ru"
-                    ? `Импортирован проект «${created.title}».`
-                    : `Imported "${created.title}".`,
-                );
+                try {
+                  const created = await api.createProject(proj);
+                  replaceProjectInState(created);
+                  setActiveProjectId(created.id);
+                  notify(
+                    "ok",
+                    lang === "ru"
+                      ? `Импортирован проект «${created.title}».`
+                      : `Imported "${created.title}".`,
+                  );
+                } catch (err) {
+                  notify("error", err instanceof Error ? err.message : String(err));
+                }
               }}
             />
           )}
@@ -575,12 +925,75 @@ export default function App() {
               busyAction={busyAction}
               onSaveProject={handleSaveProject}
               onSaveSettings={async (next) => {
-                const saved = await api.saveSettings(next);
-                setSettings(saved);
-                setHealth(await api.getHealth());
-                notify("ok", t.toasts.settingsSaved);
+                try {
+                  const saved = await api.saveSettings(next);
+                  setSettings(saved);
+                  setHealth(await api.getHealth());
+                  notify("ok", t.toasts.settingsSaved);
+                } catch (err) {
+                  notify("error", err instanceof Error ? err.message : String(err));
+                }
               }}
               onRenderVideo={handleRenderVideo}
+            />
+          )}
+
+          {tab === "billing" && (
+            <BillingView
+              lang={lang}
+              billing={billing}
+              onSelectPlan={(planId: PlanId, cycle: BillingCycle) => {
+                setBilling((prev) => applyPlanChange(authUser.uid, prev, planId, cycle));
+                notify("ok", t.billing.planChangedSuccess);
+              }}
+              onBuyCredits={(credits: number, label: string) => {
+                setBilling((prev) => applyCreditTopup(authUser.uid, prev, credits, label));
+                notify("ok", t.billing.topupSuccess);
+              }}
+              onToggleAutoRenew={() => {
+                setBilling((prev) =>
+                  saveBillingState(authUser.uid, { ...prev, autoRenew: !prev.autoRenew }),
+                );
+              }}
+            />
+          )}
+
+          {tab === "account" && accountProfile && (
+            <AccountView
+              lang={lang}
+              user={authUser}
+              profile={accountProfile}
+              projects={projects}
+              billing={billing}
+              busyAction={busyAction}
+              onChangeLang={changeLang}
+              onSaveProfile={handleSaveAccountProfile}
+              onResendVerification={handleResendVerification}
+              onCheckVerification={handleCheckVerification}
+              onSignOut={handleSignOut}
+              onNavigate={(nextTab) => {
+                if (nextTab === "admin" && !isAdmin) return;
+                setTab(nextTab);
+              }}
+            />
+          )}
+
+          {tab === "admin" && accountProfile && (
+            <AdminView
+              lang={lang}
+              user={authUser}
+              profile={accountProfile}
+              onBackToAccount={() => setTab("account")}
+              onOpenProject={async (projectId) => {
+                setActiveProjectId(projectId);
+                const found = projects.find((p) => p.id === projectId);
+                if (found) {
+                  setSelectedSceneId(found.scenes[0]?.id ?? "");
+                } else {
+                  await refreshAll(projectId);
+                }
+                setTab("dashboard");
+              }}
             />
           )}
         </main>

@@ -252,7 +252,7 @@ async function renderTitleCardCached(params: {
 
   const titleFile = join(params.workDir, `${params.tag}_title.txt`);
   const subFile = join(params.workDir, `${params.tag}_sub.txt`);
-  await writeFile(titleFile, params.title.trim() || "OpenManga Studio", "utf8");
+  await writeFile(titleFile, params.title.trim() || "Forge Studio", "utf8");
   await writeFile(subFile, params.subtitle.trim() || " ", "utf8");
 
   const titleSize = Math.round(Math.min(params.frameW, params.frameH) * 0.056);
@@ -464,7 +464,7 @@ export async function renderProjectVideo(project: ProjectData): Promise<Rendered
       const durMs = Math.round((frames * 1000) / fps);
       const card = await renderTitleCardCached({
         title: vs.outroTitle || project.title,
-        subtitle: vs.outroSubtitle || "OpenManga Studio",
+        subtitle: vs.outroSubtitle || "Forge Studio",
         frameW,
         frameH,
         fps,

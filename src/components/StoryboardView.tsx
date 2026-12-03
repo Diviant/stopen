@@ -129,17 +129,19 @@ export function StoryboardView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">{sb.title}</h2>
+          <h2 className="text-lg font-semibold text-[#E6F8FF]">{sb.title}</h2>
           <p className="text-xs text-slate-400">{sb.desc}</p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 p-1 bg-[#12161F] border border-slate-800 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-[#080F16] border border-[#0B2A3D] rounded-lg">
             <button
               type="button"
               onClick={() => setViewMode("cards")}
-              className={`px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap ${
-                viewMode === "cards" ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:text-slate-200"
+              className={`px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                viewMode === "cards"
+                  ? "bg-[#0B2A3D] text-[#E6F8FF] border border-[#1E7EA0]/60"
+                  : "text-slate-400 hover:text-[#A9E4F7]"
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -148,8 +150,10 @@ export function StoryboardView({
             <button
               type="button"
               onClick={() => setViewMode("timeline")}
-              className={`px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap ${
-                viewMode === "timeline" ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:text-slate-200"
+              className={`px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                viewMode === "timeline"
+                  ? "bg-[#0B2A3D] text-[#E6F8FF] border border-[#1E7EA0]/60"
+                  : "text-slate-400 hover:text-[#A9E4F7]"
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -160,9 +164,9 @@ export function StoryboardView({
           <button
             type="button"
             onClick={addScene}
-            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-[#4DB6D6]" />
             <span>{sb.addScene}</span>
           </button>
         </div>
@@ -181,12 +185,12 @@ export function StoryboardView({
               <div
                 key={scene.id}
                 onClick={() => setEditingSceneId(scene.id)}
-                className={`cursor-pointer bg-[#12161F] border rounded-xl overflow-hidden flex flex-col justify-between transition-colors ${
-                  selected ? "border-amber-500/80" : "border-slate-800/80 hover:border-slate-700"
+                className={`cursor-pointer bg-[#080F16] border rounded-xl overflow-hidden flex flex-col justify-between transition-colors ${
+                  selected ? "border-[#4DB6D6]/85" : "border-[#0B2A3D] hover:border-[#104E6F]"
                 }`}
               >
                 <div>
-                  <div className="aspect-video bg-slate-950 relative overflow-hidden border-b border-slate-800/70 flex items-center justify-center">
+                  <div className="aspect-video bg-[#030608] relative overflow-hidden border-b border-[#0B2A3D]/80 flex items-center justify-center">
                     {img ? (
                       <img
                         src={img}
@@ -201,7 +205,7 @@ export function StoryboardView({
                       </div>
                     )}
                     <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
-                    <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[11px] text-slate-200 font-mono">
+                    <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[11px] text-[#E6F8FF] font-mono">
                       <span>{lang === "ru" ? `Сцена ${scene.order}` : `Scene ${scene.order}`}</span>
                       <span className="truncate max-w-[120px]">{translateShotType(scene.shotType, lang)}</span>
                     </div>
@@ -209,7 +213,7 @@ export function StoryboardView({
 
                   <div className="p-4 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-slate-100 truncate">{scene.title}</h3>
+                      <h3 className="text-sm font-semibold text-[#E6F8FF] truncate">{scene.title}</h3>
                     </div>
                     <p className="text-xs text-slate-400 truncate">{scene.location}</p>
                     <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
@@ -221,7 +225,7 @@ export function StoryboardView({
                   </div>
                 </div>
 
-                <div className="px-4 py-3 border-t border-slate-800/70 flex items-center justify-between gap-2">
+                <div className="px-4 py-3 border-t border-[#0B2A3D]/80 flex items-center justify-between gap-2">
                   <StatusText
                     lang={lang}
                     status={scene.imageStatus}
@@ -246,7 +250,7 @@ export function StoryboardView({
           })}
         </div>
       ) : (
-        <div className="bg-[#12161F] border border-slate-800/80 rounded-xl p-4 overflow-x-auto">
+        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 overflow-x-auto">
           <div className="flex items-stretch gap-3 min-w-max">
             {orderedScenes.map((scene) => {
               const img = activeImageUrl(scene);
@@ -257,16 +261,16 @@ export function StoryboardView({
                   type="button"
                   onClick={() => setEditingSceneId(scene.id)}
                   className={`w-64 text-left rounded-xl border p-3 space-y-2 transition-colors shrink-0 ${
-                    selected ? "bg-[#171D28] border-amber-500/80" : "bg-[#0B0D11] border-slate-800 hover:border-slate-700"
+                    selected ? "bg-[#0B2A3D]/55 border-[#4DB6D6]/85" : "bg-[#05090E] border-[#0B2A3D] hover:border-[#104E6F]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-400 tabular-nums">
                     <span>
                       #{scene.order} · {scene.kenBurnsMotion}
                     </span>
                     <span>{formatDurationMs(scene.audioDurationMs || project.videoSettings.minHoldMs)}</span>
                   </div>
-                  <div className="aspect-video rounded-lg overflow-hidden bg-slate-900 border border-slate-800">
+                  <div className="aspect-video rounded-lg overflow-hidden bg-[#030608] border border-[#0B2A3D]">
                     {img ? (
                       <img src={img} alt={scene.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                     ) : (
@@ -275,7 +279,7 @@ export function StoryboardView({
                       </div>
                     )}
                   </div>
-                  <div className="text-xs font-semibold text-slate-100 truncate">{scene.title}</div>
+                  <div className="text-xs font-semibold text-[#E6F8FF] truncate">{scene.title}</div>
                   <div className="text-[11px] text-slate-400 line-clamp-2">{scene.narrationText}</div>
                 </button>
               );
@@ -336,45 +340,45 @@ function SceneInspectorForm({
   const [draft, setDraft] = useState<SceneItem>(scene);
 
   return (
-    <section className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/70">
+    <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#0B2A3D]/80">
         <div>
-          <div className="text-xs font-mono text-amber-400">
+          <div className="text-xs font-mono text-[#4DB6D6]">
             {lang === "ru" ? `Сцена ${draft.order}` : `Scene ${draft.order}`} · ID {draft.id}
           </div>
-          <h3 className="text-lg font-semibold text-slate-100 mt-0.5">{draft.title}</h3>
+          <h3 className="text-lg font-semibold text-[#E6F8FF] mt-0.5">{draft.title}</h3>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onPolishScene}
             disabled={Boolean(busyAction)}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <Sparkles className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{busyAction === `polish:${draft.id}` ? sb.polishing : sb.aiPolish}</span>
           </button>
           <button
             type="button"
             onClick={onOpenImages}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
-            <ImageIcon className="w-3.5 h-3.5" />
+            <ImageIcon className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{sb.openImages}</span>
           </button>
           <button
             type="button"
             onClick={onOpenAudio}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
-            <Volume2 className="w-3.5 h-3.5" />
+            <Volume2 className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{sb.openAudio}</span>
           </button>
           <button
             type="button"
             onClick={() => onSaveScene(draft)}
             disabled={Boolean(busyAction)}
-            className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{sb.saveScene}</span>
@@ -383,7 +387,7 @@ function SceneInspectorForm({
             <button
               type="button"
               onClick={onDeleteScene}
-              className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800"
+              className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors"
               title={t.common.delete}
             >
               <Trash2 className="w-4 h-4" />
@@ -404,8 +408,8 @@ function SceneInspectorForm({
                 onClick={() => onToggleChar(c.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   checked
-                    ? "bg-amber-500/15 border-amber-500/60 text-amber-200"
-                    : "bg-[#0B0D11] border-slate-800 text-slate-400 hover:text-slate-200"
+                    ? "bg-[#104E6F]/45 border-[#4DB6D6]/70 text-[#E6F8FF]"
+                    : "bg-[#05090E] border-[#0B2A3D] text-slate-400 hover:text-[#A9E4F7]"
                 }`}
               >
                 {checked ? "✓ " : ""}
@@ -423,7 +427,7 @@ function SceneInspectorForm({
             type="text"
             value={draft.title}
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
         <div>
@@ -432,7 +436,7 @@ function SceneInspectorForm({
             type="text"
             value={draft.location}
             onChange={(e) => setDraft({ ...draft, location: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
         <div>
@@ -441,7 +445,7 @@ function SceneInspectorForm({
             type="text"
             value={draft.mood}
             onChange={(e) => setDraft({ ...draft, mood: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
       </div>
@@ -453,7 +457,7 @@ function SceneInspectorForm({
             rows={2}
             value={draft.locationDetails}
             onChange={(e) => setDraft({ ...draft, locationDetails: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
         <div>
@@ -462,7 +466,7 @@ function SceneInspectorForm({
             rows={2}
             value={draft.mainAction}
             onChange={(e) => setDraft({ ...draft, mainAction: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
       </div>
@@ -473,7 +477,7 @@ function SceneInspectorForm({
           <select
             value={draft.shotType}
             onChange={(e) => setDraft({ ...draft, shotType: e.target.value as ShotType })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           >
             {SHOT_TYPES.map((st) => (
               <option key={st} value={st}>
@@ -487,7 +491,7 @@ function SceneInspectorForm({
           <select
             value={draft.cameraAngle}
             onChange={(e) => setDraft({ ...draft, cameraAngle: e.target.value as CameraAngle })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           >
             {CAMERA_ANGLES.map((ang) => (
               <option key={ang} value={ang}>
@@ -502,7 +506,7 @@ function SceneInspectorForm({
             type="text"
             value={draft.composition}
             onChange={(e) => setDraft({ ...draft, composition: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
         <div>
@@ -511,7 +515,7 @@ function SceneInspectorForm({
             type="text"
             value={draft.lighting}
             onChange={(e) => setDraft({ ...draft, lighting: e.target.value })}
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
       </div>
@@ -531,7 +535,7 @@ function SceneInspectorForm({
                   .filter(Boolean),
               })
             }
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
         <div>
@@ -548,7 +552,7 @@ function SceneInspectorForm({
                   .filter(Boolean),
               })
             }
-            className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+            className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
           />
         </div>
       </div>
@@ -561,7 +565,7 @@ function SceneInspectorForm({
           rows={3}
           value={draft.narrationText}
           onChange={(e) => setDraft({ ...draft, narrationText: e.target.value })}
-          className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed"
+          className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3.5 py-2.5 text-sm text-[#E6F8FF] leading-relaxed focus:outline-none focus:border-[#4DB6D6]"
         />
       </div>
     </section>

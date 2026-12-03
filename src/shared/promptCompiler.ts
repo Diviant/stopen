@@ -18,6 +18,7 @@ export const SUPPORTED_GENRES = [
   "Drama",
   "Historical fiction",
   "Documentary-style",
+  "RelaxingSleep Music",
 ] as const;
 
 export const STORYTELLING_STYLES = [
@@ -27,6 +28,7 @@ export const STORYTELLING_STYLES = [
   "Documentary Investigation",
   "Mythic & Poetic",
   "Chamber Psychological Drama",
+  "RelaxingSleep Music Ambient",
 ] as const;
 
 export const STYLE_PRESETS: StylePreset[] = [
@@ -39,6 +41,16 @@ export const STYLE_PRESETS: StylePreset[] = [
     shading: "Deep painterly shadows with directional rim highlights.",
     lighting: "Dramatic practical and natural light with atmospheric haze.",
     exclusions: ["text", "speech bubbles", "captions", "watermark", "logo", "border", "panel frame"],
+  },
+  {
+    key: "relaxing-sleep-music",
+    name: "RelaxingSleep Music",
+    summary: "Tranquil nocturnal ambient scenery designed for deep relaxation, sleep stories, and slow-pan YouTube ambient loops.",
+    lineTreatment: "Soft painterly edges with gentle atmospheric blending.",
+    colorPolicy: "Deep midnight slate, icy arctic blues, muted indigo, and soft warm candlelight.",
+    shading: "Low-contrast velvet shadows with smooth ambient falloff.",
+    lighting: "Soft moonlight, distant fireplace glow, snowfall mist, and peaceful aurora reflections.",
+    exclusions: ["harsh neon", "chaotic action", "violence", "bright daylight", "text", "watermark", "logo"],
   },
   {
     key: "seinen",

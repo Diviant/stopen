@@ -52,7 +52,7 @@ export function AudioStudioView({
 
   return (
     <div className="space-y-6">
-      <section className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -66,7 +66,7 @@ export function AudioStudioView({
                 {au.totalSpeech} {formatDurationMs(totalDurationMs)}
               </span>
             </div>
-            <h2 className="text-lg font-semibold text-slate-100 mt-0.5">{au.title}</h2>
+            <h2 className="text-lg font-semibold text-[#E6F8FF] mt-0.5">{au.title}</h2>
             <p className="text-xs text-slate-400 mt-0.5">{au.desc}</p>
           </div>
 
@@ -75,7 +75,7 @@ export function AudioStudioView({
               type="button"
               disabled={Boolean(busyAction)}
               onClick={() => onGenerateAllAudio(true)}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
             >
               <Volume2 className="w-4 h-4" />
               <span>{busyAction === "audio-all" ? au.synthAllBusy : au.synthMissing}</span>
@@ -83,13 +83,13 @@ export function AudioStudioView({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800/70">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#0B2A3D]/80">
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">{au.ttsProvider}</label>
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as TtsProviderKind)}
-              className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+              className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               <option value="gemini">
                 {lang === "ru"
@@ -112,7 +112,7 @@ export function AudioStudioView({
             <select
               value={project.defaultVoiceId}
               onChange={(e) => onSaveProject({ ...project, defaultVoiceId: e.target.value })}
-              className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+              className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               {GEMINI_TTS_VOICES.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -124,7 +124,7 @@ export function AudioStudioView({
 
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">
-              {au.defaultSpeed} ({project.defaultVoiceSpeed.toFixed(2)}x)
+              {au.defaultSpeed} (<span className="tabular-nums">{project.defaultVoiceSpeed.toFixed(2)}x</span>)
             </label>
             <input
               type="range"
@@ -133,7 +133,7 @@ export function AudioStudioView({
               step={0.05}
               value={project.defaultVoiceSpeed}
               onChange={(e) => onSaveProject({ ...project, defaultVoiceSpeed: Number(e.target.value) })}
-              className="w-full accent-amber-500 mt-2"
+              className="w-full accent-[#4DB6D6] mt-2"
             />
           </div>
         </div>
@@ -148,14 +148,14 @@ export function AudioStudioView({
           const isBusy = busyAction === `audio:${scene.id}`;
 
           return (
-            <div key={scene.id} className="bg-[#12161F] border border-slate-800/80 rounded-xl p-5 space-y-4">
+            <div key={scene.id} className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-xs font-mono text-amber-400 shrink-0">#{scene.order}</span>
-                  <h3 className="text-sm font-semibold text-slate-100 truncate">{scene.title}</h3>
+                  <span className="text-xs font-mono text-[#4DB6D6] shrink-0">#{scene.order}</span>
+                  <h3 className="text-sm font-semibold text-[#E6F8FF] truncate">{scene.title}</h3>
                   <StatusText lang={lang} status={scene.audioStatus} />
                   {scene.audioDurationMs ? (
-                    <span className="text-xs font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400 tabular-nums">
                       {formatDurationMs(scene.audioDurationMs)}
                     </span>
                   ) : null}
@@ -167,7 +167,7 @@ export function AudioStudioView({
                       <a
                         href={scene.audioUrl}
                         download={`scene_${scene.order}.wav`}
-                        className="p-2 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-300"
+                        className="p-2 rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-slate-300 hover:text-[#A9E4F7] transition-colors"
                         title={t.common.download}
                       >
                         <Download className="w-3.5 h-3.5" />
@@ -175,10 +175,10 @@ export function AudioStudioView({
                       <button
                         type="button"
                         onClick={() => approveAudio(scene)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap ${
+                        className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                           isApproved
-                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50"
-                            : "bg-slate-800 hover:bg-slate-700 text-slate-200"
+                            ? "bg-[#104E6F]/45 text-[#A9E4F7] border border-[#4DB6D6]/55"
+                            : "bg-[#0B2A3D]/55 hover:bg-[#104E6F]/65 text-[#E6F8FF]"
                         }`}
                       >
                         {isApproved ? <Lock className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5" />}
@@ -198,23 +198,23 @@ export function AudioStudioView({
                         provider,
                       })
                     }
-                    className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+                    className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#0B2A3D]/70 border border-[#104E6F]/60 hover:bg-[#104E6F]/70 text-[#E6F8FF] disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? "animate-spin text-amber-400" : ""}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? "animate-spin text-[#4DB6D6]" : "text-[#4DB6D6]"}`} />
                     <span>{isBusy ? au.synthesizing : scene.audioUrl ? au.regenVoice : au.synthVoice}</span>
                   </button>
                 </div>
               </div>
 
               {isApproved && (
-                <div className="flex items-center justify-between text-xs text-emerald-300/90 bg-emerald-950/25 border border-emerald-900/50 rounded-lg px-3 py-2">
+                <div className="flex items-center justify-between text-xs text-[#A9E4F7] bg-[#0B2A3D]/50 border border-[#1E7EA0]/80 rounded-lg px-3 py-2">
                   <span>{au.approvedProtect}</span>
-                  <label className="inline-flex items-center gap-2 text-slate-200 cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-[#E6F8FF] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={canOverwrite}
                       onChange={(e) => setOverwriteMap({ ...overwriteMap, [scene.id]: e.target.checked })}
-                      className="accent-amber-500"
+                      className="accent-[#4DB6D6]"
                     />
                     <span>{au.unlockOverwrite}</span>
                   </label>
@@ -237,7 +237,7 @@ export function AudioStudioView({
                     audioStatus: scene.audioStatus === "approved" ? "approved" : "draft",
                   })
                 }
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3.5 py-2.5 text-sm text-[#E6F8FF] leading-relaxed focus:outline-none focus:border-[#4DB6D6]"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -246,7 +246,7 @@ export function AudioStudioView({
                   <select
                     value={voice}
                     onChange={(e) => patchScene(scene.id, { audioVoice: e.target.value })}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   >
                     {GEMINI_TTS_VOICES.map((v) => (
                       <option key={v.id} value={v.id}>
@@ -258,7 +258,7 @@ export function AudioStudioView({
 
                 <div className="md:col-span-2">
                   <label className="block text-[11px] text-slate-400 mb-1">
-                    {au.speed} ({speed.toFixed(2)}x)
+                    {au.speed} (<span className="tabular-nums">{speed.toFixed(2)}x</span>)
                   </label>
                   <input
                     type="range"
@@ -267,7 +267,7 @@ export function AudioStudioView({
                     step={0.05}
                     value={speed}
                     onChange={(e) => patchScene(scene.id, { audioSpeed: Number(e.target.value) })}
-                    className="w-full accent-amber-500"
+                    className="w-full accent-[#4DB6D6]"
                   />
                 </div>
 
@@ -280,7 +280,7 @@ export function AudioStudioView({
                     step={50}
                     value={scene.pauseAfterMs}
                     onChange={(e) => patchScene(scene.id, { pauseAfterMs: Number(e.target.value) })}
-                    className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs font-mono text-slate-100"
+                    className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                   />
                 </div>
 

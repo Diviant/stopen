@@ -30,17 +30,17 @@ export function ExportSettingsView({
 
   return (
     <div className="space-y-8">
-      <section className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">{ex.title}</h2>
+            <h2 className="text-lg font-semibold text-[#E6F8FF]">{ex.title}</h2>
             <p className="text-xs text-slate-400">{ex.desc}</p>
           </div>
           <button
             type="button"
             disabled={Boolean(busyAction)}
             onClick={onRenderVideo}
-            className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
           >
             <Film className="w-4 h-4" />
             <span>{busyAction === "render-video" ? ex.renderingBtn : ex.renderBtn}</span>
@@ -55,7 +55,7 @@ export function ExportSettingsView({
               onChange={(e) =>
                 onSaveProject({ ...project, videoSettings: { ...vs, aspect: e.target.value as VideoAspect } })
               }
-              className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+              className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               <option value="16:9">{t.projects.format169}</option>
               <option value="9:16">{t.projects.format916}</option>
@@ -70,7 +70,7 @@ export function ExportSettingsView({
               onChange={(e) =>
                 onSaveProject({ ...project, videoSettings: { ...vs, resolution: Number(e.target.value) as 720 | 1080 } })
               }
-              className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+              className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               <option value={720}>{lang === "ru" ? "720p (Быстрый рендер)" : "720p (Fast Render)"}</option>
               <option value={1080}>1080p Full HD</option>
@@ -84,7 +84,7 @@ export function ExportSettingsView({
               onChange={(e) =>
                 onSaveProject({ ...project, videoSettings: { ...vs, fps: Number(e.target.value) as 24 | 30 } })
               }
-              className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-xs text-slate-100"
+              className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               <option value={24}>{lang === "ru" ? "24 к/с (Кино)" : "24 fps (Cinematic)"}</option>
               <option value={30}>{lang === "ru" ? "30 к/с (Плавное движение)" : "30 fps (Smooth Pan)"}</option>
@@ -99,7 +99,7 @@ export function ExportSettingsView({
                 onChange={(e) =>
                   onSaveProject({ ...project, videoSettings: { ...vs, normalizeAudio: e.target.checked } })
                 }
-                className="accent-amber-500"
+                className="accent-[#4DB6D6]"
               />
               <span>{ex.loudnorm}</span>
             </label>
@@ -110,7 +110,7 @@ export function ExportSettingsView({
                 onChange={(e) =>
                   onSaveProject({ ...project, videoSettings: { ...vs, burnSubtitles: e.target.checked } })
                 }
-                className="accent-amber-500"
+                className="accent-[#4DB6D6]"
               />
               <span>{ex.burnSubs}</span>
             </label>
@@ -119,20 +119,20 @@ export function ExportSettingsView({
       </section>
 
       <section className="space-y-4">
-        <h3 className="text-sm font-semibold text-slate-200">
-          {ex.renderedExports} ({project.exports.length})
+        <h3 className="text-sm font-semibold text-[#E6F8FF]">
+          {ex.renderedExports} (<span className="tabular-nums">{project.exports.length}</span>)
         </h3>
         {project.exports.length === 0 ? (
-          <div className="bg-[#12161F] border border-slate-800/80 rounded-xl p-8 text-center text-xs text-slate-400">
+          <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-8 text-center text-xs text-slate-400">
             {ex.noExports}
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {project.exports.map((exp) => (
-              <div key={exp.id} className="bg-[#12161F] border border-slate-800/80 rounded-xl overflow-hidden">
-                <video controls src={exp.mp4Url} className="w-full aspect-video bg-black" />
+              <div key={exp.id} className="bg-[#080F16] border border-[#0B2A3D] rounded-xl overflow-hidden">
+                <video controls src={exp.mp4Url} className="w-full aspect-video bg-[#030608]" />
                 <div className="p-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono tabular-nums">
                     <span>
                       {exp.aspect} · {exp.resolution}p · {formatDurationMs(exp.durationMs)}
                     </span>
@@ -144,7 +144,7 @@ export function ExportSettingsView({
                     <a
                       href={exp.mp4Url}
                       download={`${project.id}_${exp.aspect.replace(":", "x")}.mp4`}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{ex.downloadMp4}</span>
@@ -152,17 +152,17 @@ export function ExportSettingsView({
                     <a
                       href={exp.srtUrl}
                       download={`${project.id}.srt`}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="w-3.5 h-3.5 text-[#4DB6D6]" />
                       <span>{ex.downloadSrt}</span>
                     </a>
                     <a
                       href={exp.metadataUrl}
                       download={`${project.id}_youtube.txt`}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="w-3.5 h-3.5 text-[#4DB6D6]" />
                       <span>{ex.downloadChapters}</span>
                     </a>
                   </div>
@@ -173,19 +173,19 @@ export function ExportSettingsView({
         )}
       </section>
 
-      <section className="bg-[#12161F] border border-slate-800/80 rounded-xl p-6 space-y-5">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-semibold text-slate-100">{ex.providersTitle}</h3>
+            <h3 className="text-base font-semibold text-[#E6F8FF]">{ex.providersTitle}</h3>
             <p className="text-xs text-slate-400">{ex.providersDesc}</p>
           </div>
           <button
             type="button"
             disabled={Boolean(busyAction)}
             onClick={() => onSaveSettings(provDraft)}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0B2A3D]/70 border border-[#104E6F]/60 hover:bg-[#104E6F]/70 text-[#E6F8FF] inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-[#4DB6D6]" />
             <span>{ex.saveProviders}</span>
           </button>
         </div>
@@ -199,7 +199,7 @@ export function ExportSettingsView({
                 onChange={(e) =>
                   setProvDraft({ ...provDraft, activeImageProvider: e.target.value as ImageProviderKind })
                 }
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value="comfyui">ComfyUI REST API</option>
                 <option value="a1111">Stable Diffusion WebUI (Automatic1111 / Forge)</option>
@@ -219,7 +219,7 @@ export function ExportSettingsView({
                 type="text"
                 value={provDraft.comfyuiUrl}
                 onChange={(e) => setProvDraft({ ...provDraft, comfyuiUrl: e.target.value })}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
             <div>
@@ -230,7 +230,7 @@ export function ExportSettingsView({
                 type="text"
                 value={provDraft.comfyuiCheckpoint}
                 onChange={(e) => setProvDraft({ ...provDraft, comfyuiCheckpoint: e.target.value })}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
             <div>
@@ -241,7 +241,7 @@ export function ExportSettingsView({
                 type="text"
                 value={provDraft.a1111Url}
                 onChange={(e) => setProvDraft({ ...provDraft, a1111Url: e.target.value })}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export function ExportSettingsView({
                 onChange={(e) =>
                   setProvDraft({ ...provDraft, activeTtsProvider: e.target.value as TtsProviderKind })
                 }
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value="gemini">
                   {lang === "ru"
@@ -280,13 +280,13 @@ export function ExportSettingsView({
                   type="text"
                   value={provDraft.piperUrl}
                   onChange={(e) => setProvDraft({ ...provDraft, piperUrl: e.target.value })}
-                  className="rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                  className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
                 <input
                   type="text"
                   value={provDraft.piperVoice}
                   onChange={(e) => setProvDraft({ ...provDraft, piperVoice: e.target.value })}
-                  className="rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                  className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
               </div>
             </div>
@@ -298,7 +298,7 @@ export function ExportSettingsView({
                 type="text"
                 value={provDraft.kokoroUrl}
                 onChange={(e) => setProvDraft({ ...provDraft, kokoroUrl: e.target.value })}
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
             <div>
@@ -310,7 +310,7 @@ export function ExportSettingsView({
                 value={provDraft.openaiCompatUrl}
                 onChange={(e) => setProvDraft({ ...provDraft, openaiCompatUrl: e.target.value })}
                 placeholder="http://127.0.0.1:8080/v1"
-                className="w-full rounded-lg bg-[#0B0D11] border border-slate-800 px-3 py-2 font-mono text-slate-100"
+                className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               />
             </div>
           </div>

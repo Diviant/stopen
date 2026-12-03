@@ -98,7 +98,7 @@ export function VideoEditorView({
       items.push({
         kind: "outro",
         title: vs.outroTitle || project.title,
-        subtitle: vs.outroSubtitle || "OpenManga Studio",
+        subtitle: vs.outroSubtitle || "Forge Studio",
         motion: "static",
         zoomPercent: 0,
         startMs: cursor,
@@ -205,10 +205,10 @@ export function VideoEditorView({
       <audio ref={audioRef} className="hidden" />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <section className="xl:col-span-7 bg-[#12161F] border border-slate-800/80 rounded-xl p-5 space-y-4">
+        <section className="xl:col-span-7 bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-slate-100">{v.previewTitle}</h2>
+              <h2 className="text-base font-semibold text-[#E6F8FF]">{v.previewTitle}</h2>
               <p className="text-xs text-slate-400">
                 {lang === "ru"
                   ? `Живое превью движения и тайминга FFmpeg (${vs.aspect} · ${vs.resolution}p · ${vs.fps} к/с)`
@@ -219,14 +219,14 @@ export function VideoEditorView({
               type="button"
               disabled={Boolean(busyAction)}
               onClick={onRenderVideo}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
             >
               <Film className="w-4 h-4" />
               <span>{busyAction === "render-video" ? v.renderingBtn : v.assembleBtn}</span>
             </button>
           </div>
 
-          <div className={`bg-[#06080B] border border-slate-800 rounded-xl overflow-hidden relative ${aspectClass}`}>
+          <div className={`bg-[#030608] border border-[#0B2A3D] rounded-xl overflow-hidden relative ${aspectClass}`}>
             {currentItem?.kind === "scene" ? (
               currentItem.imageUrl ? (
                 <img
@@ -244,8 +244,8 @@ export function VideoEditorView({
                 </div>
               )
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#0B0D11]">
-                <div className="text-xl sm:text-2xl font-bold text-slate-100">{currentItem?.title}</div>
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#05090E]">
+                <div className="text-xl sm:text-2xl font-bold text-[#E6F8FF]">{currentItem?.title}</div>
                 <div className="text-sm text-slate-400 mt-2">{currentItem?.subtitle}</div>
               </div>
             )}
@@ -267,7 +267,7 @@ export function VideoEditorView({
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100"
+              className="p-2 rounded-lg bg-[#0B2A3D]/65 hover:bg-[#104E6F]/70 text-[#E6F8FF] transition-colors"
               title={playing ? (lang === "ru" ? "Пауза" : "Pause preview") : lang === "ru" ? "Воспроизвести" : "Play preview"}
             >
               {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -278,7 +278,7 @@ export function VideoEditorView({
                 setPlaying(false);
                 setPlayheadMs(0);
               }}
-              className="p-2 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-300"
+              className="p-2 rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-slate-300 hover:text-[#E6F8FF] transition-colors"
               title={lang === "ru" ? "В начало" : "Restart preview"}
             >
               <RotateCcw className="w-4 h-4" />
@@ -293,18 +293,18 @@ export function VideoEditorView({
                 setPlaying(false);
                 setPlayheadMs(Number(e.target.value));
               }}
-              className="flex-1 accent-amber-500"
+              className="flex-1 accent-[#4DB6D6]"
             />
-            <span className="text-xs font-mono text-slate-400 whitespace-nowrap">
+            <span className="text-xs font-mono text-slate-400 whitespace-nowrap tabular-nums">
               {formatDurationMs(playheadMs)} / {formatDurationMs(timeline.totalMs)}
             </span>
           </div>
         </section>
 
-        <section className="xl:col-span-5 bg-[#12161F] border border-slate-800/80 rounded-xl p-5 space-y-5">
-          <h3 className="text-sm font-semibold text-slate-200">{v.cardsMusicTitle}</h3>
+        <section className="xl:col-span-5 bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-5">
+          <h3 className="text-sm font-semibold text-[#E6F8FF]">{v.cardsMusicTitle}</h3>
 
-          <div className="space-y-3 pb-4 border-b border-slate-800/70">
+          <div className="space-y-3 pb-4 border-b border-[#0B2A3D]/80">
             <label className="flex items-center justify-between text-xs text-slate-200 cursor-pointer">
               <span>{v.includeIntro}</span>
               <input
@@ -313,7 +313,7 @@ export function VideoEditorView({
                 onChange={(e) =>
                   onSaveProject({ ...project, videoSettings: { ...vs, includeIntro: e.target.checked } })
                 }
-                className="accent-amber-500"
+                className="accent-[#4DB6D6]"
               />
             </label>
             {vs.includeIntro && (
@@ -325,7 +325,7 @@ export function VideoEditorView({
                     onSaveProject({ ...project, videoSettings: { ...vs, introTitle: e.target.value } })
                   }
                   placeholder={lang === "ru" ? "Заголовок заставки" : "Intro title"}
-                  className="rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100"
+                  className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
                 <input
                   type="text"
@@ -334,7 +334,7 @@ export function VideoEditorView({
                     onSaveProject({ ...project, videoSettings: { ...vs, introSubtitle: e.target.value } })
                   }
                   placeholder={lang === "ru" ? "Подзаголовок" : "Intro subtitle"}
-                  className="rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100"
+                  className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
               </div>
             )}
@@ -347,7 +347,7 @@ export function VideoEditorView({
                 onChange={(e) =>
                   onSaveProject({ ...project, videoSettings: { ...vs, includeOutro: e.target.checked } })
                 }
-                className="accent-amber-500"
+                className="accent-[#4DB6D6]"
               />
             </label>
             {vs.includeOutro && (
@@ -359,7 +359,7 @@ export function VideoEditorView({
                     onSaveProject({ ...project, videoSettings: { ...vs, outroTitle: e.target.value } })
                   }
                   placeholder={lang === "ru" ? "Заголовок финала" : "Outro title"}
-                  className="rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100"
+                  className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
                 <input
                   type="text"
@@ -368,20 +368,20 @@ export function VideoEditorView({
                     onSaveProject({ ...project, videoSettings: { ...vs, outroSubtitle: e.target.value } })
                   }
                   placeholder={lang === "ru" ? "Подзаголовок финала" : "Outro subtitle"}
-                  className="rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100"
+                  className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                 />
               </div>
             )}
           </div>
 
-          <div className="space-y-3 pb-4 border-b border-slate-800/70">
+          <div className="space-y-3 pb-4 border-b border-[#0B2A3D]/80">
             <div className="flex items-center justify-between">
               <div className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-                <Music className="w-3.5 h-3.5 text-amber-400" />
+                <Music className="w-3.5 h-3.5 text-[#4DB6D6]" />
                 <span>{v.musicBed}</span>
               </div>
-              <label className="cursor-pointer px-2.5 py-1 text-xs rounded border border-slate-700 hover:bg-slate-800 text-slate-200 inline-flex items-center gap-1 whitespace-nowrap">
-                <Upload className="w-3 h-3" />
+              <label className="cursor-pointer px-2.5 py-1 text-xs rounded border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1 whitespace-nowrap transition-colors">
+                <Upload className="w-3 h-3 text-[#4DB6D6]" />
                 <span>{v.uploadAudio}</span>
                 <input type="file" accept="audio/*" className="hidden" onChange={handleUploadMusic} />
               </label>
@@ -390,7 +390,7 @@ export function VideoEditorView({
             <div className="grid grid-cols-2 gap-3 items-center">
               <div>
                 <label className="block text-[11px] text-slate-400 mb-1">
-                  {v.musicVolume} ({Math.round(vs.musicVolume * 100)}%)
+                  {v.musicVolume} (<span className="tabular-nums">{Math.round(vs.musicVolume * 100)}%</span>)
                 </label>
                 <input
                   type="range"
@@ -404,7 +404,7 @@ export function VideoEditorView({
                       videoSettings: { ...vs, musicVolume: Number(e.target.value) },
                     })
                   }
-                  className="w-full accent-amber-500"
+                  className="w-full accent-[#4DB6D6]"
                 />
               </div>
               <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer pt-4">
@@ -417,7 +417,7 @@ export function VideoEditorView({
                       videoSettings: { ...vs, musicDucking: e.target.checked },
                     })
                   }
-                  className="accent-amber-500"
+                  className="accent-[#4DB6D6]"
                 />
                 <span>{v.autoDuck}</span>
               </label>
@@ -432,7 +432,7 @@ export function VideoEditorView({
                 onChange={(e) =>
                   onSaveProject({ ...project, videoSettings: { ...vs, burnSubtitles: e.target.checked } })
                 }
-                className="accent-amber-500"
+                className="accent-[#4DB6D6]"
               />
               <span>{v.burnSubs}</span>
             </label>
@@ -444,7 +444,7 @@ export function VideoEditorView({
                   videoSettings: { ...vs, subtitlePosition: e.target.value as "bottom" | "center" },
                 })
               }
-              className="rounded-lg bg-[#0B0D11] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100"
+              className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               <option value="bottom">{v.subsBottom}</option>
               <option value="center">{v.subsCenter}</option>
@@ -453,11 +453,11 @@ export function VideoEditorView({
         </section>
       </div>
 
-      <section className="bg-[#12161F] border border-slate-800/80 rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-slate-200">{v.tableTitle}</h3>
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-[#E6F8FF]">{v.tableTitle}</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="text-slate-500 border-b border-slate-800">
+            <thead className="text-slate-500 border-b border-[#0B2A3D]">
               <tr>
                 <th className="py-2 pr-3 font-medium">{v.colScene}</th>
                 <th className="py-2 pr-3 font-medium">{v.colMotion}</th>
@@ -467,19 +467,19 @@ export function VideoEditorView({
                 <th className="py-2 font-medium">{v.colSfx}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[#0B2A3D]/80">
               {ordered.map((sc, idx) => {
                 const hold = Math.max(vs.minHoldMs, (sc.audioDurationMs ?? 0) + (sc.pauseAfterMs || 250));
                 return (
                   <tr key={sc.id}>
-                    <td className="py-3 pr-3 font-medium text-slate-200 whitespace-nowrap">
+                    <td className="py-3 pr-3 font-medium text-[#E6F8FF] whitespace-nowrap">
                       {sc.order}. {sc.title}
                     </td>
                     <td className="py-3 pr-3">
                       <select
                         value={sc.kenBurnsMotion}
                         onChange={(e) => patchScene(sc.id, { kenBurnsMotion: e.target.value as KenBurnsMotion })}
-                        className="rounded bg-[#0B0D11] border border-slate-800 px-2 py-1 text-xs text-slate-100"
+                        className="rounded bg-[#05090E] border border-[#0B2A3D] px-2 py-1 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                       >
                         {MOTIONS.map((m) => (
                           <option key={m} value={m}>
@@ -497,14 +497,14 @@ export function VideoEditorView({
                         max={20}
                         value={sc.zoomPercent}
                         onChange={(e) => patchScene(sc.id, { zoomPercent: Number(e.target.value) })}
-                        className="w-16 rounded bg-[#0B0D11] border border-slate-800 px-2 py-1 text-xs font-mono text-slate-100"
+                        className="w-16 rounded bg-[#05090E] border border-[#0B2A3D] px-2 py-1 text-xs font-mono text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                       />
                     </td>
                     <td className="py-3 pr-3">
                       <select
                         value={sc.transition}
                         onChange={(e) => patchScene(sc.id, { transition: e.target.value as TransitionKind })}
-                        className="rounded bg-[#0B0D11] border border-slate-800 px-2 py-1 text-xs text-slate-100"
+                        className="rounded bg-[#05090E] border border-[#0B2A3D] px-2 py-1 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
                       >
                         {TRANSITIONS.map((tr) => (
                           <option key={tr} value={tr}>
@@ -513,12 +513,12 @@ export function VideoEditorView({
                         ))}
                       </select>
                     </td>
-                    <td className="py-3 pr-3 font-mono text-slate-400 whitespace-nowrap">
+                    <td className="py-3 pr-3 font-mono text-slate-400 whitespace-nowrap tabular-nums">
                       {formatDurationMs(hold)}
                     </td>
                     <td className="py-3">
                       <div className="flex items-center gap-2">
-                        <label className="cursor-pointer px-2.5 py-1 rounded border border-slate-700 hover:bg-slate-800 text-slate-300 whitespace-nowrap">
+                        <label className="cursor-pointer px-2.5 py-1 rounded border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-slate-300 hover:text-[#E6F8FF] whitespace-nowrap transition-colors">
                           <span>{sc.sfxLabel ? sc.sfxLabel.slice(0, 18) : v.attachSfx}</span>
                           <input
                             type="file"

@@ -183,8 +183,25 @@ export interface RenderedExport {
   createdAt: string;
 }
 
+export interface AccountProfile {
+  uid: string;
+  email: string;
+  displayName: string;
+  photoURL: string;
+  bio: string;
+  studioName: string;
+  preferredLanguage: "ru" | "en";
+  defaultNarrationLanguage: NarrationLanguage;
+  defaultVoiceId: string;
+  role: "user" | "admin";
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface ProjectData {
   id: string;
+  ownerId?: string;
+  ownerEmail?: string;
   title: string;
   premise: string;
   genre: StoryGenre;
@@ -250,4 +267,117 @@ export interface ApiLogRecord {
   status: "ok" | "error";
   latencyMs: number;
   detail: string;
+}
+
+export interface AdminEndpointSpec {
+  method: "GET" | "POST" | "PUT" | "DELETE";
+  path: string;
+  access: "public" | "auth" | "admin";
+  category: "system" | "account" | "projects" | "ai" | "media" | "jobs" | "admin";
+  description: { ru: string; en: string };
+}
+
+export interface AdminProjectSummary {
+  id: string;
+  title: string;
+  genre: string;
+  storytellingStyle: string;
+  stylePresetKey: string;
+  narrationLanguage: NarrationLanguage;
+  targetDurationMinutes: number;
+  ownerId: string;
+  ownerEmail: string;
+  chaptersCount: number;
+  charactersCount: number;
+  scenesCount: number;
+  approvedImagesCount: number;
+  voicedScenesCount: number;
+  exportsCount: number;
+  totalExportBytes: number;
+  totalAudioDurationMs: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminUserSummary {
+  uid: string;
+  email: string;
+  displayName: string;
+  studioName: string;
+  role: "user" | "admin";
+  preferredLanguage: "ru" | "en";
+  projectsCount: number;
+  exportsCount: number;
+  updatedAt?: string;
+}
+
+export interface AdminEnvFlag {
+  key: string;
+  configured: boolean;
+  kind: "secret" | "url" | "config";
+  displayValue: string;
+}
+
+export interface AdminOverviewPayload {
+  generatedAt: string;
+  adminEmail: string;
+  studio: {
+    name: string;
+    channelPresets: string[];
+    supportedGenresCount: number;
+    stylePresetsCount: number;
+    ttsVoicesCount: number;
+  };
+  runtime: {
+    nodeVersion: string;
+    platform: string;
+    arch: string;
+    uptimeSec: number;
+    port: number;
+    environment: string;
+    ffmpegOk: boolean;
+    ffmpegVersion: string;
+  };
+  firebase: {
+    projectId: string;
+    firestoreDatabaseId: string;
+    authDomain: string;
+  };
+  storage: {
+    projectsFiles: number;
+    projectsBytes: number;
+    assetsFiles: number;
+    assetsBytes: number;
+    exportsFiles: number;
+    exportsBytes: number;
+    cacheFiles: number;
+    cacheBytes: number;
+    totalBytes: number;
+  };
+  totals: {
+    projects: number;
+    chapters: number;
+    characters: number;
+    scenes: number;
+    approvedImages: number;
+    voicedScenes: number;
+    exports: number;
+    exportBytes: number;
+    users: number;
+    jobs: number;
+    logs: number;
+  };
+  envFlags: AdminEnvFlag[];
+  apiCatalog: AdminEndpointSpec[];
+  providersHealth: {
+    geminiText: boolean;
+    image: { id: string; name: string; ok: boolean; detail: string }[];
+    tts: { id: string; name: string; ok: boolean; detail: string }[];
+    activeImageProvider: ImageProviderKind;
+    activeTtsProvider: TtsProviderKind;
+  };
+  projects: AdminProjectSummary[];
+  users: AdminUserSummary[];
+  jobs: JobRecord[];
+  logs: ApiLogRecord[];
 }

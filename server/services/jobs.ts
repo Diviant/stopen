@@ -5,6 +5,26 @@ import { listJobs, saveJobs } from "../store.ts";
 const activeDedupeKeys = new Map<string, string>();
 const jobRunners = new Map<string, () => Promise<void>>();
 
+let jobsWriteChain: Promise<void> = Promise.resolve();
+function mutateJobs(mutator: (jobs: JobRecord[]) => JobRecord[]): Promise<JobRecord[]> {
+  const next = jobsWriteChain.then(async () => {
+    const current = await listJobs();
+    const updated = mutator(current);
+    await saveJobs(updated);
+    return updated;
+  });
+  jobsWriteChain = next.then(
+    () => undefined,
+    () => undefined,
+  );
+  return next;
+}
+
+export async function getJob(jobId: string): Promise<JobRecord | null> {
+  const jobs = await listJobs();
+  return jobs.find((j) => j.id === jobId) ?? null;
+}
+
 export async function runTrackedJob(
   params: {
     projectId: string;
@@ -13,7 +33,7 @@ export async function runTrackedJob(
     label: string;
     dedupeKey: string;
   },
-  fn: () => Promise<void>,
+  fn: (setProgress: (progress: number) => Promise<void>) => Promise<void>,
 ): Promise<JobRecord> {
   if (activeDedupeKeys.has(params.dedupeKey)) {
     throw new Error(`A job for "${params.label}" is already running.`);
@@ -35,30 +55,104 @@ export async function runTrackedJob(
   };
 
   activeDedupeKeys.set(params.dedupeKey, job.id);
-  jobRunners.set(job.id, fn);
+  const runner = () =>
+    fn(async (progress) => {
+      const clamped = Math.max(10, Math.min(99, Math.round(progress)));
+      await mutateJobs((latest) =>
+        latest.map((j) => (j.id === job.id ? { ...j, progress: clamped, updatedAt: new Date().toISOString() } : j)),
+      );
+    });
+  jobRunners.set(job.id, runner);
 
-  const jobs = await listJobs();
-  await saveJobs([job, ...jobs]);
+  await mutateJobs((jobs) => [job, ...jobs]);
 
   try {
-    await fn();
-    const latest = await listJobs();
-    const updated = latest.map((j) =>
-      j.id === job.id ? { ...j, status: "completed" as const, progress: 100, updatedAt: new Date().toISOString() } : j,
+    await runner();
+    await mutateJobs((latest) =>
+      latest.map((j) =>
+        j.id === job.id ? { ...j, status: "completed" as const, progress: 100, updatedAt: new Date().toISOString() } : j,
+      ),
     );
-    await saveJobs(updated);
     return { ...job, status: "completed", progress: 100 };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    const latest = await listJobs();
-    const updated = latest.map((j) =>
-      j.id === job.id ? { ...j, status: "failed" as const, error: message, updatedAt: new Date().toISOString() } : j,
+    await mutateJobs((latest) =>
+      latest.map((j) =>
+        j.id === job.id ? { ...j, status: "failed" as const, error: message, updatedAt: new Date().toISOString() } : j,
+      ),
     );
-    await saveJobs(updated);
     throw err;
   } finally {
     activeDedupeKeys.delete(params.dedupeKey);
   }
+}
+
+export async function startBackgroundTrackedJob(
+  params: {
+    projectId: string;
+    sceneId?: string;
+    kind: JobRecord["kind"];
+    label: string;
+    dedupeKey: string;
+  },
+  fn: (setProgress: (progress: number) => Promise<void>) => Promise<void>,
+): Promise<JobRecord> {
+  const existingId = activeDedupeKeys.get(params.dedupeKey);
+  if (existingId) {
+    const existingJob = await getJob(existingId);
+    if (existingJob) return existingJob;
+  }
+
+  const now = new Date().toISOString();
+  const job: JobRecord = {
+    id: crypto.randomUUID(),
+    projectId: params.projectId,
+    sceneId: params.sceneId,
+    kind: params.kind,
+    label: params.label,
+    status: "running",
+    progress: 10,
+    dedupeKey: params.dedupeKey,
+    attempts: 1,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  activeDedupeKeys.set(params.dedupeKey, job.id);
+  const runner = () =>
+    fn(async (progress) => {
+      const clamped = Math.max(10, Math.min(99, Math.round(progress)));
+      await mutateJobs((latest) =>
+        latest.map((j) => (j.id === job.id ? { ...j, progress: clamped, updatedAt: new Date().toISOString() } : j)),
+      );
+    });
+  jobRunners.set(job.id, runner);
+
+  await mutateJobs((jobs) => [job, ...jobs]);
+
+  void (async () => {
+    try {
+      await runner();
+      await mutateJobs((latest) =>
+        latest.map((j) =>
+          j.id === job.id
+            ? { ...j, status: "completed" as const, progress: 100, updatedAt: new Date().toISOString() }
+            : j,
+        ),
+      );
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      await mutateJobs((latest) =>
+        latest.map((j) =>
+          j.id === job.id ? { ...j, status: "failed" as const, error: message, updatedAt: new Date().toISOString() } : j,
+        ),
+      );
+    } finally {
+      activeDedupeKeys.delete(params.dedupeKey);
+    }
+  })();
+
+  return job;
 }
 
 export async function retryTrackedJob(jobId: string): Promise<JobRecord> {
@@ -74,35 +168,36 @@ export async function retryTrackedJob(jobId: string): Promise<JobRecord> {
   }
 
   activeDedupeKeys.set(existing.dedupeKey, existing.id);
-  const runningList = jobs.map((j) =>
-    j.id === jobId
-      ? {
-          ...j,
-          status: "running" as const,
-          attempts: j.attempts + 1,
-          error: undefined,
-          progress: 15,
-          updatedAt: new Date().toISOString(),
-        }
-      : j,
+  await mutateJobs((list) =>
+    list.map((j) =>
+      j.id === jobId
+        ? {
+            ...j,
+            status: "running" as const,
+            attempts: j.attempts + 1,
+            error: undefined,
+            progress: 15,
+            updatedAt: new Date().toISOString(),
+          }
+        : j,
+    ),
   );
-  await saveJobs(runningList);
 
   try {
     await runner();
-    const after = await listJobs();
-    const doneList = after.map((j) =>
-      j.id === jobId ? { ...j, status: "completed" as const, progress: 100, updatedAt: new Date().toISOString() } : j,
+    const after = await mutateJobs((list) =>
+      list.map((j) =>
+        j.id === jobId ? { ...j, status: "completed" as const, progress: 100, updatedAt: new Date().toISOString() } : j,
+      ),
     );
-    await saveJobs(doneList);
-    return doneList.find((j) => j.id === jobId)!;
+    return after.find((j) => j.id === jobId)!;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    const after = await listJobs();
-    const failList = after.map((j) =>
-      j.id === jobId ? { ...j, status: "failed" as const, error: msg, updatedAt: new Date().toISOString() } : j,
+    await mutateJobs((list) =>
+      list.map((j) =>
+        j.id === jobId ? { ...j, status: "failed" as const, error: msg, updatedAt: new Date().toISOString() } : j,
+      ),
     );
-    await saveJobs(failList);
     throw err;
   } finally {
     activeDedupeKeys.delete(existing.dedupeKey);

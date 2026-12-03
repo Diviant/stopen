@@ -507,32 +507,34 @@ export async function synthesizeGeminiTts(input: {
       : `Natural, expressive English documentary storyteller${input.mood ? `, mood: ${input.mood}` : ""}`;
 
   try {
-    const response = await ttsAi.models.generateContent({
-      model: TTS_MODEL,
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: input.text.trim(),
-              speechMetadata: {
-                style: styleHint,
+    const response = await withGeminiRetry(() =>
+      ttsAi.models.generateContent({
+        model: TTS_MODEL,
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                text: input.text.trim(),
+                speechMetadata: {
+                  style: styleHint,
+                },
               },
-            },
-          ],
-        },
-      ],
-      config: {
-        responseModalities: ["AUDIO"],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: {
-              voiceName: input.voiceName || "Charon",
+            ],
+          },
+        ],
+        config: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: {
+                voiceName: input.voiceName || "Charon",
+              },
             },
           },
         },
-      },
-    });
+      }),
+    );
 
     const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
     if (!base64Audio) {
