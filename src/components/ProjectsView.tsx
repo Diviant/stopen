@@ -118,8 +118,8 @@ export function ProjectsView({
   }
 
   return (
-    <div className="space-y-8">
-      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+    <div className="space-y-6 sm:space-y-8">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-[#E6F8FF]">{p.createTitle}</h2>
@@ -269,14 +269,14 @@ export function ProjectsView({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
               <input
                 type="text"
                 value={blankTitle}
                 onChange={(e) => setBlankTitle(e.target.value)}
                 placeholder={p.blankPlaceholder}
-                className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] w-60 focus:outline-none focus:border-[#4DB6D6]"
+                className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] w-full sm:w-60 flex-1 focus:outline-none focus:border-[#4DB6D6]"
               />
               <button
                 type="button"
@@ -285,7 +285,7 @@ export function ProjectsView({
                   await onCreateBlank(blankTitle.trim(), genre === "__custom__" ? "Adventure" : genre, language);
                   setBlankTitle("");
                 }}
-                className="px-3 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                className="min-h-[42px] sm:min-h-[36px] px-3 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] disabled:opacity-40 inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 text-[#4DB6D6]" />
                 <span>{p.createBlank}</span>
@@ -295,7 +295,7 @@ export function ProjectsView({
             <button
               type="submit"
               disabled={!idea.trim() || Boolean(busyAction)}
-              className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+              className="w-full lg:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               <span>{busyAction === "generate-story" ? p.generatingStoryBtn : p.generateStoryBtn}</span>
@@ -336,12 +336,12 @@ export function ProjectsView({
             return (
               <div
                 key={proj.id}
-                className={`bg-[#080F16] border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
+                className={`bg-[#080F16] border rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors ${
                   isActive ? "border-[#4DB6D6]/75" : "border-[#0B2A3D] hover:border-[#104E6F]"
                 }`}
               >
-                <div className="flex gap-4">
-                  <div className="w-28 h-20 rounded-lg overflow-hidden bg-[#05090E] border border-[#0B2A3D] shrink-0 flex items-center justify-center">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-20 h-16 sm:w-28 sm:h-20 rounded-lg overflow-hidden bg-[#05090E] border border-[#0B2A3D] shrink-0 flex items-center justify-center">
                     {thumb ? (
                       <img
                         src={thumb}

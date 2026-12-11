@@ -204,9 +204,9 @@ export function VideoEditorView({
     <div className="space-y-6">
       <audio ref={audioRef} className="hidden" />
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <section className="xl:col-span-7 bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6">
+        <section className="xl:col-span-7 bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <div>
               <h2 className="text-base font-semibold text-[#E6F8FF]">{v.previewTitle}</h2>
               <p className="text-xs text-slate-400">
@@ -219,7 +219,7 @@ export function VideoEditorView({
               type="button"
               disabled={Boolean(busyAction)}
               onClick={onRenderVideo}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors"
             >
               <Film className="w-4 h-4" />
               <span>{busyAction === "render-video" ? v.renderingBtn : v.assembleBtn}</span>
@@ -263,11 +263,11 @@ export function VideoEditorView({
             )}
           </div>
 
-          <div className="flex items-center gap-3 pt-1">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 pt-1">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="p-2 rounded-lg bg-[#0B2A3D]/65 hover:bg-[#104E6F]/70 text-[#E6F8FF] transition-colors"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#0B2A3D]/65 hover:bg-[#104E6F]/70 text-[#E6F8FF] transition-colors shrink-0"
               title={playing ? (lang === "ru" ? "Пауза" : "Pause preview") : lang === "ru" ? "Воспроизвести" : "Play preview"}
             >
               {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -278,7 +278,7 @@ export function VideoEditorView({
                 setPlaying(false);
                 setPlayheadMs(0);
               }}
-              className="p-2 rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-slate-300 hover:text-[#E6F8FF] transition-colors"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-slate-300 hover:text-[#E6F8FF] transition-colors shrink-0"
               title={lang === "ru" ? "В начало" : "Restart preview"}
             >
               <RotateCcw className="w-4 h-4" />
@@ -293,7 +293,7 @@ export function VideoEditorView({
                 setPlaying(false);
                 setPlayheadMs(Number(e.target.value));
               }}
-              className="flex-1 accent-[#4DB6D6]"
+              className="flex-1 min-w-[120px] accent-[#4DB6D6]"
             />
             <span className="text-xs font-mono text-slate-400 whitespace-nowrap tabular-nums">
               {formatDurationMs(playheadMs)} / {formatDurationMs(timeline.totalMs)}
@@ -301,11 +301,11 @@ export function VideoEditorView({
           </div>
         </section>
 
-        <section className="xl:col-span-5 bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-5">
+        <section className="xl:col-span-5 bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-5 space-y-5">
           <h3 className="text-sm font-semibold text-[#E6F8FF]">{v.cardsMusicTitle}</h3>
 
           <div className="space-y-3 pb-4 border-b border-[#0B2A3D]/80">
-            <label className="flex items-center justify-between text-xs text-slate-200 cursor-pointer">
+            <label className="flex items-center justify-between text-xs text-slate-200 cursor-pointer min-h-[36px]">
               <span>{v.includeIntro}</span>
               <input
                 type="checkbox"
@@ -317,7 +317,7 @@ export function VideoEditorView({
               />
             </label>
             {vs.includeIntro && (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
                   value={vs.introTitle}
@@ -351,7 +351,7 @@ export function VideoEditorView({
               />
             </label>
             {vs.includeOutro && (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
                   value={vs.outroTitle}
@@ -424,8 +424,8 @@ export function VideoEditorView({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <label className="flex items-center gap-2 text-slate-200 cursor-pointer">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label className="flex items-center gap-2 text-slate-200 cursor-pointer min-h-[36px]">
               <input
                 type="checkbox"
                 checked={vs.burnSubtitles}
@@ -444,7 +444,7 @@ export function VideoEditorView({
                   videoSettings: { ...vs, subtitlePosition: e.target.value as "bottom" | "center" },
                 })
               }
-              className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-1.5 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
+              className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-2.5 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             >
               <option value="bottom">{v.subsBottom}</option>
               <option value="center">{v.subsCenter}</option>
@@ -453,7 +453,7 @@ export function VideoEditorView({
         </section>
       </div>
 
-      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-4">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-5 space-y-4">
         <h3 className="text-sm font-semibold text-[#E6F8FF]">{v.tableTitle}</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">

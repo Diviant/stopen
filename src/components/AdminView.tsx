@@ -172,7 +172,7 @@ export function AdminView({ lang, user, profile, onBackToAccount, onOpenProject 
   return (
     <div className="space-y-6">
       {/* Admin Top Header */}
-      <section className="rounded-xl border border-[#1E7EA0]/70 bg-[#080F16] p-6 flex flex-wrap items-center justify-between gap-4">
+      <section className="rounded-xl border border-[#1E7EA0]/70 bg-[#080F16] p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-[#4DB6D6]" />
@@ -367,21 +367,21 @@ export function AdminView({ lang, user, profile, onBackToAccount, onOpenProject 
                     <p className="text-[11px] text-slate-400 mt-0.5">{ad.endpointsHint}</p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="relative">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <div className="relative w-full sm:w-60">
                       <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={apiSearch}
                         onChange={(e) => setApiSearch(e.target.value)}
                         placeholder={ad.searchPlaceholder}
-                        className="pl-8 pr-3 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF] w-60 focus:outline-none focus:border-[#4DB6D6]"
+                        className="pl-8 pr-3 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF] w-full focus:outline-none focus:border-[#4DB6D6]"
                       />
                     </div>
                     <select
                       value={accessFilter}
                       onChange={(e) => setAccessFilter(e.target.value as typeof accessFilter)}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF]"
+                      className="flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF]"
                     >
                       <option value="all">{ad.colAccess}: {ad.filterAll}</option>
                       <option value="public">public</option>
@@ -391,7 +391,7 @@ export function AdminView({ lang, user, profile, onBackToAccount, onOpenProject 
                     <select
                       value={categoryFilter}
                       onChange={(e) => setCategoryFilter(e.target.value as typeof categoryFilter)}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF]"
+                      className="flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF]"
                     >
                       <option value="all">{ad.colCategory}: {ad.filterAll}</option>
                       <option value="system">system</option>
@@ -641,14 +641,14 @@ export function AdminView({ lang, user, profile, onBackToAccount, onOpenProject 
                   <h2 className="text-sm font-bold text-[#E6F8FF]">
                     {ad.projectsTableTitle} ({filteredProjects.length})
                   </h2>
-                  <div className="relative">
+                  <div className="relative w-full sm:w-64">
                     <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={projectSearch}
                       onChange={(e) => setProjectSearch(e.target.value)}
                       placeholder={ad.searchPlaceholder}
-                      className="pl-8 pr-3 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF] w-64 focus:outline-none focus:border-[#4DB6D6]"
+                      className="pl-8 pr-3 py-1.5 rounded-lg bg-[#05090E] border border-[#0B2A3D] text-xs text-[#E6F8FF] w-full focus:outline-none focus:border-[#4DB6D6]"
                     />
                   </div>
                 </div>

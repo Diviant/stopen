@@ -133,12 +133,12 @@ export function StoryboardView({
           <p className="text-xs text-slate-400">{sb.desc}</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <div className="flex items-center gap-1 p-1 bg-[#080F16] border border-[#0B2A3D] rounded-lg">
             <button
               type="button"
               onClick={() => setViewMode("cards")}
-              className={`px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+              className={`min-h-[36px] px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                 viewMode === "cards"
                   ? "bg-[#0B2A3D] text-[#E6F8FF] border border-[#1E7EA0]/60"
                   : "text-slate-400 hover:text-[#A9E4F7]"
@@ -150,7 +150,7 @@ export function StoryboardView({
             <button
               type="button"
               onClick={() => setViewMode("timeline")}
-              className={`px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+              className={`min-h-[36px] px-3 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                 viewMode === "timeline"
                   ? "bg-[#0B2A3D] text-[#E6F8FF] border border-[#1E7EA0]/60"
                   : "text-slate-400 hover:text-[#A9E4F7]"
@@ -164,7 +164,7 @@ export function StoryboardView({
           <button
             type="button"
             onClick={addScene}
-            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+            className="min-h-[42px] sm:min-h-[38px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
             <Plus className="w-4 h-4 text-[#4DB6D6]" />
             <span>{sb.addScene}</span>
@@ -340,7 +340,7 @@ function SceneInspectorForm({
   const [draft, setDraft] = useState<SceneItem>(scene);
 
   return (
-    <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+    <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#0B2A3D]/80">
         <div>
           <div className="text-xs font-mono text-[#4DB6D6]">
@@ -348,12 +348,12 @@ function SceneInspectorForm({
           </div>
           <h3 className="text-lg font-semibold text-[#E6F8FF] mt-0.5">{draft.title}</h3>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={onPolishScene}
             disabled={Boolean(busyAction)}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            className="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{busyAction === `polish:${draft.id}` ? sb.polishing : sb.aiPolish}</span>
@@ -361,7 +361,7 @@ function SceneInspectorForm({
           <button
             type="button"
             onClick={onOpenImages}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            className="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <ImageIcon className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{sb.openImages}</span>
@@ -369,7 +369,7 @@ function SceneInspectorForm({
           <button
             type="button"
             onClick={onOpenAudio}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            className="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <Volume2 className="w-3.5 h-3.5 text-[#4DB6D6]" />
             <span>{sb.openAudio}</span>
@@ -378,7 +378,7 @@ function SceneInspectorForm({
             type="button"
             onClick={() => onSaveScene(draft)}
             disabled={Boolean(busyAction)}
-            className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            className="min-h-[40px] sm:min-h-[34px] px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{sb.saveScene}</span>
@@ -387,7 +387,7 @@ function SceneInspectorForm({
             <button
               type="button"
               onClick={onDeleteScene}
-              className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors"
               title={t.common.delete}
             >
               <Trash2 className="w-4 h-4" />

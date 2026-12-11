@@ -70,7 +70,7 @@ export function BillingView({
   const totalTrackedTokens = Math.max(1, tokenBreakdown.story + tokenBreakdown.chapter + tokenBreakdown.polish);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -79,7 +79,7 @@ export function BillingView({
         </div>
         <a
           href="#buy-credits-section"
-          className="px-4 py-2 rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors shadow-[0_0_16px_rgba(77,182,214,0.16)]"
+          className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] px-4 py-2 rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors shadow-[0_0_16px_rgba(77,182,214,0.16)]"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{b.buyCreditsBtn}</span>
@@ -331,7 +331,7 @@ export function BillingView({
       {/* Buy Credits Packs */}
       <section
         id="buy-credits-section"
-        className="rounded-xl bg-[#080F16] border border-[#0B2A3D] p-6 space-y-4"
+        className="rounded-xl bg-[#080F16] border border-[#0B2A3D] p-4 sm:p-6 space-y-4"
       >
         <div>
           <h2 className="text-base font-semibold text-[#E6F8FF]">{b.buyPacksTitle}</h2>
@@ -367,7 +367,7 @@ export function BillingView({
       {/* Dual Analytics: Credit History Ledger vs AI Token Usage Statistics */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Credit Usage History */}
-        <section className="rounded-xl bg-[#080F16] border border-[#0B2A3D] p-6 space-y-4">
+        <section className="rounded-xl bg-[#080F16] border border-[#0B2A3D] p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-[#E6F8FF]">{b.creditHistoryTitle}</h2>
             <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#05090E] border border-[#0B2A3D]">
@@ -439,7 +439,7 @@ export function BillingView({
         </section>
 
         {/* AI Token Usage & Statistics */}
-        <section className="rounded-xl bg-[#080F16] border border-[#0B2A3D] p-6 space-y-4">
+        <section className="rounded-xl bg-[#080F16] border border-[#0B2A3D] p-4 sm:p-6 space-y-4">
           <div>
             <h2 className="text-sm font-semibold text-[#E6F8FF]">{b.tokenStatsTitle}</h2>
             <p className="text-xs text-slate-400 mt-0.5">{b.tokenStatsDesc}</p>

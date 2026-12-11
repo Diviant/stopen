@@ -91,55 +91,57 @@ export function ImageGenerationView({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
       <aside className="lg:col-span-3 space-y-2">
         <div className="text-xs font-semibold text-slate-300 px-1 pb-1">
           {im.scenesList} (<span className="tabular-nums">{ordered.length}</span>)
         </div>
-        {ordered.map((sc) => {
-          const thumb =
-            sc.variations.find((v) => v.id === sc.approvedVariationId)?.url ?? sc.variations[0]?.url;
-          const active = sc.id === scene.id;
-          return (
-            <button
-              key={sc.id}
-              type="button"
-              onClick={() => {
-                onSelectScene(sc.id);
-                setConfirmReplace(false);
-              }}
-              className={`w-full text-left p-2.5 rounded-xl border transition-colors flex items-center gap-3 ${
-                active ? "bg-[#0B2A3D]/55 border-[#4DB6D6]/75" : "bg-[#080F16] border-[#0B2A3D] hover:border-[#104E6F]"
-              }`}
-            >
-              <div className="w-16 h-10 rounded bg-[#05090E] border border-[#0B2A3D] overflow-hidden shrink-0 flex items-center justify-center">
-                {thumb ? (
-                  <img src={thumb} alt={sc.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
-                ) : (
-                  <span className="text-[10px] text-slate-600">{t.common.noArt}</span>
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#E6F8FF] truncate">
-                  {sc.order}. {sc.title}
+        <div className="flex lg:flex-col gap-2.5 lg:gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
+          {ordered.map((sc) => {
+            const thumb =
+              sc.variations.find((v) => v.id === sc.approvedVariationId)?.url ?? sc.variations[0]?.url;
+            const active = sc.id === scene.id;
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                onClick={() => {
+                  onSelectScene(sc.id);
+                  setConfirmReplace(false);
+                }}
+                className={`min-w-[210px] lg:min-w-0 lg:w-full shrink-0 text-left p-2.5 rounded-xl border transition-colors flex items-center gap-3 ${
+                  active ? "bg-[#0B2A3D]/55 border-[#4DB6D6]/75" : "bg-[#080F16] border-[#0B2A3D] hover:border-[#104E6F]"
+                }`}
+              >
+                <div className="w-16 h-10 rounded bg-[#05090E] border border-[#0B2A3D] overflow-hidden shrink-0 flex items-center justify-center">
+                  {thumb ? (
+                    <img src={thumb} alt={sc.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="text-[10px] text-slate-600">{t.common.noArt}</span>
+                  )}
                 </div>
-                <div className="mt-0.5 flex items-center justify-between gap-2">
-                  <StatusText lang={lang} status={sc.imageStatus} />
-                  <span className="text-[11px] text-slate-500 tabular-nums">
-                    {sc.variations.length} {lang === "ru" ? "вар." : "v"}
-                  </span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-semibold text-[#E6F8FF] truncate">
+                    {sc.order}. {sc.title}
+                  </div>
+                  <div className="mt-0.5 flex items-center justify-between gap-2">
+                    <StatusText lang={lang} status={sc.imageStatus} />
+                    <span className="text-[11px] text-slate-500 tabular-nums">
+                      {sc.variations.length} {lang === "ru" ? "вар." : "v"}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
       </aside>
 
       <section className="lg:col-span-9 space-y-6">
-        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#0B2A3D]/80">
             <div>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                 <span className="font-mono text-[#4DB6D6]">
                   {lang === "ru" ? `Сцена ${scene.order}` : `Scene ${scene.order}`}
                 </span>
@@ -153,11 +155,11 @@ export function ImageGenerationView({
               <h2 className="text-lg font-semibold text-[#E6F8FF] mt-0.5">{scene.title}</h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
               <select
                 value={provider}
                 onChange={(e) => setProvider(e.target.value as ImageProviderKind)}
-                className="rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
+                className="flex-1 sm:flex-initial rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-xs text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
               >
                 <option value="comfyui">
                   {lang === "ru" ? "ComfyUI (Локальный / сервер)" : "ComfyUI (Local/Self-Hosted)"}
@@ -179,7 +181,7 @@ export function ImageGenerationView({
                 <option value={3}>3 {im.variationsCount}</option>
               </select>
 
-              <label className="cursor-pointer px-3 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors">
+              <label className="cursor-pointer min-h-[40px] sm:min-h-[36px] px-3 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors">
                 <Upload className="w-3.5 h-3.5 text-[#4DB6D6]" />
                 <span>{uploading ? t.common.uploading : im.uploadArt}</span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleUploadCustomArt} />
@@ -189,7 +191,7 @@ export function ImageGenerationView({
                 type="button"
                 disabled={Boolean(busyAction) || (isApproved && !confirmReplace)}
                 onClick={() => onGenerateImage(scene.id, { count, forceOverwrite: confirmReplace, provider })}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+                className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${busyAction === `img:${scene.id}` ? "animate-spin" : ""}`} />
                 <span>{busyAction === `img:${scene.id}` ? im.generatingBtn : im.generateBtn}</span>
@@ -312,8 +314,8 @@ export function ImageGenerationView({
           </div>
         </div>
 
-        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-4">
-          <div className="flex items-center justify-between gap-4">
+        <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
             <h3 className="text-sm font-semibold text-[#E6F8FF]">
               {im.variationsTitle} (<span className="tabular-nums">{scene.variations.length}</span>)
             </h3>

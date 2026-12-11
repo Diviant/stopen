@@ -7,6 +7,7 @@ import {
   signInWithGoogle,
 } from "../lib/firebase.ts";
 import { TRANSLATIONS, type UiLang } from "../lib/i18n.ts";
+import { PWAInstallButton } from "./PWAControls.tsx";
 
 type AuthMode = "login" | "register" | "reset";
 
@@ -114,14 +115,14 @@ export function AuthView({ lang, onChangeLang }: AuthViewProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#04070A] text-[#E6F8FF] flex flex-col justify-between p-6 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#04070A] text-[#E6F8FF] flex flex-col justify-between p-4 sm:p-6 pt-safe pb-safe relative overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(30,126,160,0.12),_transparent_58%)]"
       />
 
-      {/* Top Language Bar */}
-      <div className="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between">
+      {/* Top Language & Install Bar */}
+      <div className="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-[#0B2A3D] border border-[#1E7EA0]/60 flex items-center justify-center text-[#A9E4F7]">
             <Clapperboard className="w-4 h-4" />
@@ -129,27 +130,30 @@ export function AuthView({ lang, onChangeLang }: AuthViewProps) {
           <span className="text-sm font-bold tracking-tight text-[#E6F8FF]">{t.brand}</span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Globe className="w-3.5 h-3.5 text-slate-500" />
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#080F16] border border-[#0B2A3D]">
-            <button
-              type="button"
-              onClick={() => onChangeLang("ru")}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                lang === "ru" ? "bg-[#4DB6D6] text-[#04070A]" : "text-slate-400 hover:text-[#A9E4F7]"
-              }`}
-            >
-              Русский
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeLang("en")}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                lang === "en" ? "bg-[#4DB6D6] text-[#04070A]" : "text-slate-400 hover:text-[#A9E4F7]"
-              }`}
-            >
-              English
-            </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <PWAInstallButton lang={lang} variant="compact" />
+          <div className="flex items-center gap-2">
+            <Globe className="w-3.5 h-3.5 text-slate-500 hidden sm:block" />
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#080F16] border border-[#0B2A3D]">
+              <button
+                type="button"
+                onClick={() => onChangeLang("ru")}
+                className={`px-2.5 min-h-[34px] py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                  lang === "ru" ? "bg-[#4DB6D6] text-[#04070A]" : "text-slate-400 hover:text-[#A9E4F7]"
+                }`}
+              >
+                Русский
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeLang("en")}
+                className={`px-2.5 min-h-[34px] py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                  lang === "en" ? "bg-[#4DB6D6] text-[#04070A]" : "text-slate-400 hover:text-[#A9E4F7]"
+                }`}
+              >
+                English
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -210,7 +214,7 @@ export function AuthView({ lang, onChangeLang }: AuthViewProps) {
                 type="button"
                 disabled={submitting}
                 onClick={handleGoogleLogin}
-                className="w-full py-2.5 px-4 rounded-xl border border-[#104E6F]/70 bg-[#05090E] hover:bg-[#0B2A3D]/70 text-[#E6F8FF] text-xs font-semibold flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border border-[#104E6F]/70 bg-[#05090E] hover:bg-[#0B2A3D]/70 text-[#E6F8FF] text-xs font-semibold flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -310,7 +314,7 @@ export function AuthView({ lang, onChangeLang }: AuthViewProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 shadow-[0_0_16px_rgba(77,182,214,0.16)]"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 shadow-[0_0_16px_rgba(77,182,214,0.16)]"
             >
               {mode === "register" && <UserPlus className="w-3.5 h-3.5" />}
               <span>

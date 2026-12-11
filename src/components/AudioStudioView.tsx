@@ -52,10 +52,10 @@ export function AudioStudioView({
 
   return (
     <div className="space-y-6">
-      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span>{project.narrationLanguage === "ru" ? au.ruEngine : au.enEngine}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">
@@ -70,12 +70,12 @@ export function AudioStudioView({
             <p className="text-xs text-slate-400 mt-0.5">{au.desc}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <button
               type="button"
               disabled={Boolean(busyAction)}
               onClick={() => onGenerateAllAudio(true)}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors"
             >
               <Volume2 className="w-4 h-4" />
               <span>{busyAction === "audio-all" ? au.synthAllBusy : au.synthMissing}</span>
@@ -148,7 +148,7 @@ export function AudioStudioView({
           const isBusy = busyAction === `audio:${scene.id}`;
 
           return (
-            <div key={scene.id} className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-5 space-y-4">
+            <div key={scene.id} className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="text-xs font-mono text-[#4DB6D6] shrink-0">#{scene.order}</span>
@@ -286,7 +286,7 @@ export function AudioStudioView({
 
                 <div className="md:col-span-4">
                   {scene.audioUrl ? (
-                    <audio controls src={scene.audioUrl} className="w-full h-9" />
+                    <audio controls src={scene.audioUrl} className="w-full h-10" />
                   ) : (
                     <div className="text-xs text-slate-500 italic py-2">{au.noAudioYet}</div>
                   )}

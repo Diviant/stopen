@@ -22,6 +22,7 @@ import { GEMINI_TTS_VOICES } from "../shared/promptCompiler.ts";
 import type { AccountProfile, NarrationLanguage, ProjectData } from "../shared/types.ts";
 import { formatCompactNumber } from "./BillingView.tsx";
 import type { NavTab } from "./DashboardView.tsx";
+import { PWAInstallButton } from "./PWAControls.tsx";
 
 interface AccountViewProps {
   lang: UiLang;
@@ -119,30 +120,30 @@ export function AccountView({
   return (
     <div className="space-y-6">
       {/* Author Header Card */}
-      <section className="rounded-xl border border-[#0B2A3D] bg-[#080F16] p-6 flex flex-wrap items-center justify-between gap-6">
-        <div className="flex items-center gap-4 min-w-0">
+      <section className="rounded-xl border border-[#0B2A3D] bg-[#080F16] p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4 sm:gap-6">
+        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
           {safeAvatar ? (
             <img
               src={safeAvatar}
               alt={profile.displayName}
               referrerPolicy="no-referrer"
-              className="w-16 h-16 rounded-xl object-cover border border-[#104E6F] shrink-0"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-[#104E6F] shrink-0"
             />
           ) : (
-            <div className="w-16 h-16 rounded-xl bg-[#0B2A3D] border border-[#1E7EA0]/60 flex items-center justify-center text-[#A9E4F7] font-bold text-lg shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#0B2A3D] border border-[#1E7EA0]/60 flex items-center justify-center text-[#A9E4F7] font-bold text-lg shrink-0">
               {initials || <UserIcon className="w-6 h-6" />}
             </div>
           )}
 
           <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-lg font-bold text-[#E6F8FF] truncate">{profile.displayName}</h1>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <h1 className="text-base sm:text-lg font-bold text-[#E6F8FF] truncate">{profile.displayName}</h1>
               {profile.studioName && (
                 <span className="text-xs text-[#4DB6D6] font-medium truncate">· {profile.studioName}</span>
               )}
             </div>
             <div className="text-xs text-slate-400 truncate">{profile.email || user.email}</div>
-            <div className="flex flex-wrap items-center gap-4 text-[11px] pt-0.5">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] pt-0.5">
               <span className={`inline-flex items-center gap-1.5 ${user.emailVerified ? "text-[#A9E4F7]" : "text-[#4DB6D6]"}`}>
                 {user.emailVerified ? <CheckCircle2 className="w-3.5 h-3.5 text-[#4DB6D6]" /> : <MailWarning className="w-3.5 h-3.5" />}
                 {user.emailVerified ? ac.verifiedLabel : ac.unverifiedLabel}
@@ -159,7 +160,7 @@ export function AccountView({
           type="button"
           disabled={Boolean(busyAction)}
           onClick={onSignOut}
-          className="px-4 py-2 rounded-lg border border-[#104E6F]/70 bg-[#05090E] hover:bg-[#0B2A3D] text-[#E6F8FF] text-xs font-medium flex items-center gap-2 whitespace-nowrap transition-colors disabled:opacity-50"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#104E6F]/70 bg-[#05090E] hover:bg-[#0B2A3D] text-[#E6F8FF] text-xs font-medium flex items-center justify-center gap-2 whitespace-nowrap transition-colors disabled:opacity-50"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>{ac.signOut}</span>
@@ -232,8 +233,8 @@ export function AccountView({
       </section>
 
       {/* Subscription, Credits & Separate AI Tokens Strip */}
-      <section className="rounded-xl border border-[#0B2A3D] bg-[#080F16] p-5 flex flex-wrap items-center justify-between gap-5">
-        <div className="flex flex-wrap items-center gap-8">
+      <section className="rounded-xl border border-[#0B2A3D] bg-[#080F16] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 sm:gap-5">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-4 sm:gap-8 w-full sm:w-auto">
           <div className="space-y-1">
             <div className="text-[11px] text-[#4DB6D6] flex items-center gap-1.5">
               <CreditCard className="w-3.5 h-3.5" />
@@ -266,15 +267,18 @@ export function AccountView({
         <button
           type="button"
           onClick={() => onNavigate("billing")}
-          className="px-4 py-2 rounded-lg bg-[#0B2A3D] hover:bg-[#104E6F] border border-[#1E7EA0]/60 text-[#E6F8FF] text-xs font-semibold whitespace-nowrap transition-colors"
+          className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] px-4 py-2 rounded-lg bg-[#0B2A3D] hover:bg-[#104E6F] border border-[#1E7EA0]/60 text-[#E6F8FF] text-xs font-semibold whitespace-nowrap transition-colors"
         >
           {b.widgetManageLink}
         </button>
       </section>
 
+      {/* Cross-Platform App Install Card */}
+      <PWAInstallButton lang={lang} variant="card" />
+
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Profile Settings Form */}
-        <section className="xl:col-span-2 rounded-xl border border-[#0B2A3D] bg-[#080F16] p-6 space-y-5">
+        <section className="xl:col-span-2 rounded-xl border border-[#0B2A3D] bg-[#080F16] p-4 sm:p-6 space-y-5">
           <div>
             <h2 className="text-sm font-bold text-[#E6F8FF]">{ac.profileSection}</h2>
             <p className="text-xs text-slate-400 mt-0.5">{ac.subtitle}</p>

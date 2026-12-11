@@ -90,11 +90,11 @@ export function CharactersView({
           <h2 className="text-lg font-semibold text-[#E6F8FF]">{c.title}</h2>
           <p className="text-xs text-slate-400">{c.desc}</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <button
             type="button"
             onClick={addCharacter}
-            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+            className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-[38px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/70 hover:bg-[#0B2A3D]/60 text-[#E6F8FF] inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
             <Plus className="w-4 h-4 text-[#4DB6D6]" />
             <span>{c.addCharacter}</span>
@@ -103,7 +103,7 @@ export function CharactersView({
             type="button"
             disabled={Boolean(busyAction)}
             onClick={() => onSaveProject({ ...project, characters })}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+            className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>{busyAction === "save-project" ? t.common.saving : c.saveBible}</span>
@@ -111,10 +111,10 @@ export function CharactersView({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <aside className="lg:col-span-4 space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+        <aside className="lg:col-span-4 flex lg:flex-col gap-2.5 lg:gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
           {characters.length === 0 ? (
-            <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 text-center text-xs text-slate-400">
+            <div className="w-full bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 text-center text-xs text-slate-400">
               {c.emptyList}
             </div>
           ) : (
@@ -126,7 +126,7 @@ export function CharactersView({
                   key={char.id}
                   type="button"
                   onClick={() => setSelectedId(char.id)}
-                  className={`w-full text-left p-3.5 rounded-xl border transition-colors flex items-center gap-3.5 ${
+                  className={`min-w-[225px] lg:min-w-0 lg:w-full shrink-0 text-left p-3 sm:p-3.5 rounded-xl border transition-colors flex items-center gap-3.5 ${
                     isSelected
                       ? "bg-[#0B2A3D]/55 border-[#4DB6D6]/75"
                       : "bg-[#080F16] border-[#0B2A3D] hover:border-[#104E6F]"
@@ -159,7 +159,7 @@ export function CharactersView({
 
         <section className="lg:col-span-8">
           {active ? (
-            <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+            <div className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#0B2A3D]/80">
                 <div>
                   <div className="text-xs font-mono text-[#4DB6D6]">ID: {active.id}</div>
@@ -176,7 +176,7 @@ export function CharactersView({
                 <button
                   type="button"
                   onClick={() => removeCharacter(active.id)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#0B2A3D]/50 transition-colors shrink-0"
                   title={t.common.delete}
                 >
                   <Trash2 className="w-4 h-4" />

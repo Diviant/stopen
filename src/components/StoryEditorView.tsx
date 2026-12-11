@@ -60,8 +60,8 @@ export function StoryEditorView({
   }
 
   return (
-    <div className="space-y-8">
-      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+    <div className="space-y-6 sm:space-y-8">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-[#E6F8FF]">{s.headerTitle}</h2>
@@ -71,7 +71,7 @@ export function StoryEditorView({
             type="button"
             disabled={Boolean(busyAction)}
             onClick={() => onSaveProject(draft)}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>{busyAction === "save-project" ? t.common.saving : s.saveChanges}</span>
@@ -88,7 +88,7 @@ export function StoryEditorView({
               className="w-full rounded-lg bg-[#05090E] border border-[#0B2A3D] px-3 py-2 text-sm text-[#E6F8FF] focus:outline-none focus:border-[#4DB6D6]"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">{s.genre}</label>
               <select
@@ -190,7 +190,7 @@ export function StoryEditorView({
             const chapterScenes = project.scenes.filter((sc) => sc.chapterId === ch.id);
             const regenBusy = busyAction === `regen-chapter:${ch.id}`;
             return (
-              <div key={ch.id} className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-4">
+              <div key={ch.id} className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3 flex-1 min-w-0">
                     <span className="text-xs font-mono text-[#4DB6D6] shrink-0">0{ch.order}.</span>

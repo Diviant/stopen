@@ -229,7 +229,7 @@ export function DashboardView({
       </section>
 
       {project ? (
-        <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-6">
           <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span>{translateGenre(project.genre, lang)}</span>
@@ -240,16 +240,16 @@ export function DashboardView({
               <span aria-hidden="true">·</span>
               <span className="tabular-nums text-[#A9E4F7]">{project.videoSettings.aspect}</span>
             </div>
-            <h2 className="text-2xl font-semibold text-[#E6F8FF]">{project.title}</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#E6F8FF]">{project.title}</h2>
             <p className="text-sm text-slate-400 leading-relaxed">{project.premise}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto">
             <button
               type="button"
               onClick={onSynthesizeAllAudio}
               disabled={Boolean(busyAction)}
-              className="px-4 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/80 bg-[#0B2A3D]/50 hover:bg-[#0B2A3D] text-[#E6F8FF] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-medium rounded-lg border border-[#104E6F]/80 bg-[#0B2A3D]/50 hover:bg-[#0B2A3D] text-[#E6F8FF] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
             >
               <Volume2 className="w-4 h-4 text-[#4DB6D6]" />
               <span>{busyAction === "audio-all" ? d.synthesizing : d.synthesizeMissing}</span>
@@ -258,7 +258,7 @@ export function DashboardView({
               type="button"
               onClick={onRenderVideo}
               disabled={Boolean(busyAction) || imagesReady < totalScenes || totalScenes === 0}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap transition-colors shadow-[0_0_16px_rgba(77,182,214,0.16)]"
+              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors shadow-[0_0_16px_rgba(77,182,214,0.16)]"
             >
               <Film className="w-4 h-4" />
               <span>{busyAction === "render-video" ? t.topbar.renderingMp4 : d.renderMp4}</span>
@@ -266,13 +266,13 @@ export function DashboardView({
           </div>
         </section>
       ) : (
-        <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-8 text-center space-y-3">
+        <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 sm:p-8 text-center space-y-3">
           <h2 className="text-xl font-semibold text-[#E6F8FF]">{d.noProjectTitle}</h2>
           <p className="text-sm text-slate-400">{d.noProjectDesc}</p>
           <button
             type="button"
             onClick={() => onNavigate("projects")}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] text-[#04070A] hover:bg-[#A9E4F7]"
+            className="min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#4DB6D6] text-[#04070A] hover:bg-[#A9E4F7]"
           >
             {d.openProjects}
           </button>

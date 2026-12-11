@@ -29,8 +29,8 @@ export function ExportSettingsView({
   const vs = project.videoSettings;
 
   return (
-    <div className="space-y-8">
-      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+    <div className="space-y-6 sm:space-y-8">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-[#E6F8FF]">{ex.title}</h2>
@@ -40,7 +40,7 @@ export function ExportSettingsView({
             type="button"
             disabled={Boolean(busyAction)}
             onClick={onRenderVideo}
-            className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-[38px] px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#4DB6D6] hover:bg-[#A9E4F7] text-[#04070A] shadow-[0_0_16px_rgba(77,182,214,0.14)] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors"
           >
             <Film className="w-4 h-4" />
             <span>{busyAction === "render-video" ? ex.renderingBtn : ex.renderBtn}</span>
@@ -91,7 +91,7 @@ export function ExportSettingsView({
             </select>
           </div>
 
-          <div className="space-y-2 pt-5">
+          <div className="space-y-2 pt-1 lg:pt-5">
             <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
               <input
                 type="checkbox"
@@ -173,7 +173,7 @@ export function ExportSettingsView({
         )}
       </section>
 
-      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-6 space-y-5">
+      <section className="bg-[#080F16] border border-[#0B2A3D] rounded-xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 className="text-base font-semibold text-[#E6F8FF]">{ex.providersTitle}</h3>
@@ -183,7 +183,7 @@ export function ExportSettingsView({
             type="button"
             disabled={Boolean(busyAction)}
             onClick={() => onSaveSettings(provDraft)}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0B2A3D]/70 border border-[#104E6F]/60 hover:bg-[#104E6F]/70 text-[#E6F8FF] inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+            className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#0B2A3D]/70 border border-[#104E6F]/60 hover:bg-[#104E6F]/70 text-[#E6F8FF] inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors"
           >
             <Save className="w-4 h-4 text-[#4DB6D6]" />
             <span>{ex.saveProviders}</span>
@@ -275,7 +275,7 @@ export function ExportSettingsView({
               <label className="block font-medium text-slate-300 mb-1">
                 {lang === "ru" ? "Адрес и голос Piper TTS" : "Piper TTS URL & Voice"}
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
                   value={provDraft.piperUrl}
