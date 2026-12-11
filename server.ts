@@ -2,6 +2,7 @@ import "dotenv/config";
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
 import express from "express";
 import multer from "multer";
@@ -1087,10 +1088,15 @@ async function startServer() {
   await ensureDataStore();
   await mkdir(join(ROOT_DIR, "data"), { recursive: true });
 
+  const httpServer = createServer(app);
+
   if (process.env.NODE_ENV !== "production") {
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: process.env.DISABLE_HMR === "true" ? false : { server: httpServer },
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);
@@ -1103,7 +1109,7 @@ async function startServer() {
   }
 
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, "0.0.0.0", () => {
+  httpServer.listen(port, "0.0.0.0", () => {
     console.log(`Forge Studio running on http://0.0.0.0:${port}`);
   });
 }
